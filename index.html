@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexEnglish — Путь до C2 &amp; IELTS 8.5+</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-elev: #1e293b;
+      --bg-card: #162033;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand h1 {
+      font-size: 1.45rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand p { color: var(--muted); font-size: 0.88rem; }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-pill strong { color: var(--accent); }
+
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: var(--bg-elev);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(129,140,248,0.22));
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .panel { display: none; animation: fadeIn 0.25s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card h3 { font-size: 1.02rem; margin-bottom: 8px; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .progress-wrap {
+      background: #0b1220;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.3s ease;
+    }
+
+    button.btn {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+      border: none;
+    }
+    button.btn-success { background: rgba(52,211,153,0.18); border-color: var(--success); color: var(--success); }
+    button.btn-warning { background: rgba(251,191,36,0.18); border-color: var(--warning); color: var(--warning); }
+    button.btn-danger  { background: rgba(248,113,113,0.18); border-color: var(--danger); color: var(--danger); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: rgba(15,23,42,0.55);
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--success); }
+    .check-item.done { opacity: 0.72; text-decoration: line-through; border-color: rgba(52,211,153,0.4); }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(56,189,248,0.16);
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .badge-ielts { background: rgba(129,140,248,0.2); color: #c7d2fe; }
+
+    /* Flashcards */
+    .flashcard {
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      min-height: 260px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      user-select: none;
+    }
+    .flashcard:hover { border-color: var(--accent); }
+    .fc-word { font-size: 2rem; font-weight: 800; letter-spacing: 0.3px; margin: 10px 0 4px; }
+    .fc-ipa { color: var(--accent); font-size: 1rem; margin-bottom: 14px; }
+    .fc-translation { font-size: 1.3rem; font-weight: 700; color: var(--success); margin: 8px 0; }
+    .fc-example {
+      background: rgba(15,23,42,0.7);
+      border-left: 3px solid var(--accent-2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-style: italic;
+      color: #e2e8f0;
+      max-width: 600px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+    textarea { min-height: 220px; resize: vertical; line-height: 1.65; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: #162033; }
+    .quiz-option.correct { border-color: var(--success); background: rgba(52,211,153,0.16); color: #d1fae5; }
+    .quiz-option.wrong { border-color: var(--danger); background: rgba(248,113,113,0.16); color: #fee2e2; }
+    .explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(56,189,248,0.1);
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      padding: 6px 16px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .reading-passage {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      line-height: 1.75;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .reading-passage p { margin-bottom: 12px; }
+    .reading-passage p:last-child { margin-bottom: 0; }
+
+    .phrase-chip {
+      display: inline-block;
+      background: rgba(129,140,248,0.14);
+      border: 1px solid rgba(129,140,248,0.35);
+      color: #e0e7ff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin: 4px 4px 4px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .small { font-size: 0.82rem; color: var(--muted); }
+    .saved-essay {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #0b1220;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>ApexEnglish • C2 &amp; IELTS Trainer</h1>
+      <p>Личный тренажёр: A1 → C2 + подготовка к IELTS Academic</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 Серия: <strong id="streakCount">1</strong> дн.</div>
+      <div class="stat-pill">⭐ XP: <strong id="xpCount">0</strong></div>
+      <div class="stat-pill">📈 Прогресс: <strong id="overallPct">0%</strong></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="roadmap">🗺️ План A1–C2</button>
+    <button class="tab-btn" data-tab="vocab">🧠 Словарь SRS</button>
+    <button class="tab-btn" data-tab="grammar">⚙️ Грамматика C1–C2</button>
+    <button class="tab-btn" data-tab="writing">✍️ IELTS Writing</button>
+    <button class="tab-btn" data-tab="speaking">🎙️ IELTS Speaking</button>
+    <button class="tab-btn" data-tab="reading">📖 Reading &amp; Ресурсы</button>
+  </nav>
+
+  <!-- 1. ROADMAP -->
+  <section class="panel active" id="panel-roadmap">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Общий прогресс по маршруту</h2>
+        <p class="muted">Отмечай освоенные этапы от базы (A1) до свободного академического владения (C2) и IELTS 8.0–9.0.</p>
+        <div class="progress-wrap"><div class="progress-bar" id="roadmapBar"></div></div>
+        <div class="small" id="roadmapLabel">0 из 0 этапов выполнено</div>
+      </div>
+      <div class="card">
+        <h2>Дневная цель (15–30 минут)</h2>
+        <p class="muted">Ежедневная система важнее разовых марафонов:</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="switchTab('vocab')">+10 карточек C1–C2</button>
+          <button class="btn" onclick="switchTab('grammar')">5 вопросов грамматики</button>
+          <button class="btn" onclick="switchTab('speaking')">2 мин. Speaking</button>
+        </div>
+        <p class="small" style="margin-top:10px;">💡 Совет: пиши эссе в разделе <b>Writing</b>, жми «Скопировать для проверки ИИ» и приноси мне в чат — я проверю по официальной шкале IELTS.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Этапы CEFR (A1 → C2) и IELTS</h3>
+      <div id="roadmapList"></div>
+      <div class="btn-row">
+        <button class="btn btn-danger" onclick="resetProgress()">Сбросить весь прогресс</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VOCABULARY SRS -->
+  <section class="panel" id="panel-vocab">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div>
+          <h2>Интервальный словарь C1–C2 &amp; IELTS Band 8–9</h2>
+          <p class="muted">Нажми на карточку, чтобы увидеть перевод и академический пример. Оцени, насколько уверенно знаешь слово.</p>
+        </div>
+        <div class="stat-pill">К повторению: <strong id="dueCount">0</strong> / <span id="totalWordsCount">0</span></div>
+      </div>
+
+      <div style="margin-top:16px;" class="flashcard" id="flashcard" onclick="flipCard()">
+        <span class="badge" id="fcLevel">C1 • Academic</span>
+        <div class="fc-word" id="fcWord">Загрузка...</div>
+        <div class="fc-ipa" id="fcIpa"></div>
+        <div id="fcBack" style="display:none;">
+          <div class="fc-translation" id="fcTranslation"></div>
+          <div class="muted" id="fcDef"></div>
+          <div class="fc-example" id="fcExample"></div>
+        </div>
+        <p class="small" id="fcHint" style="margin-top:16px;">Нажми, чтобы перевернуть карточку</p>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn" onclick="speakWord()">🔊 Озвучить слово</button>
+        <button class="btn" onclick="speakExample()">🔈 Озвучить пример</button>
+      </div>
+
+      <div class="btn-row" style="justify-content:center; margin-top:14px;" id="srsButtons">
+        <button class="btn btn-danger" onclick="rateCard(1)">Снова (сейчас)</button>
+        <button class="btn btn-warning" onclick="rateCard(2)">Сложно (10 мин / +1 дн)</button>
+        <button class="btn btn-success" onclick="rateCard(3)">Знаю (+3–7 дн)</button>
+        <button class="btn btn-primary" onclick="rateCard(4)">Идеально (+14 дн)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Добавить своё слово или коллокацию</h3>
+      <div class="grid-3">
+        <div>
+          <label class="small">Слово / выражение (EN)</label>
+          <input type="text" id="newWord" placeholder="e.g. paradigm shift" />
+        </div>
+        <div>
+          <label class="small">Перевод (RU)</label>
+          <input type="text" id="newTrans" placeholder="смена парадигмы" />
+        </div>
+        <div>
+          <label class="small">Уровень / тег</label>
+          <input type="text" id="newLevel" value="Custom • C1–C2" />
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <label class="small">Пример предложения (EN)</label>
+        <input type="text" id="newEx" placeholder="AI represents a major paradigm shift in education." />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="addCustomWord()">Добавить в колоду</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GRAMMAR & USE OF ENGLISH -->
+  <section class="panel" id="panel-grammar">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2>Тренажёр грамматики и Use of English (C1–C2)</h2>
+          <p class="muted">Инверсия, Cleft sentences, Mixed Conditionals, Subjunctive, формальные связки и коллокации.</p>
+        </div>
+        <div class="stat-pill">Верно: <strong id="quizScore">0</strong> / <span id="quizAnswered">0</span></div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <span class="badge badge-ielts" id="qTopic">Topic</span>
+        <span class="small" id="qProgress">Вопрос 1 из 10</span>
+        <h3 style="color:var(--text); font-size:1.15rem; margin:10px 0 14px;" id="qText"></h3>
+        <div id="qOptions"></div>
+        <div id="qExplanation"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="nextQuestion()">Следующий вопрос →</button>
+          <button class="btn" onclick="resetQuiz()">Начать тест заново</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. IELTS WRITING -->
+  <section class="panel" id="panel-writing">
+    <div class="grid-2">
+      <div class="card">
+        <h2>IELTS Academic Writing Lab</h2>
+        <label class="small">Выбери тип задания и тему</label>
+        <select id="writingSelect" onchange="loadWritingPrompt()"></select>
+        <div class="reading-passage" id="writingPromptBox" style="margin-top:12px;"></div>
+        <div class="btn-row" style="justify-content:space-between;">
+          <div class="timer-display" id="writingTimer">40:00</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="toggleWritingTimer()" id="writingTimerBtn">Старт</button>
+            <button class="btn" onclick="resetWritingTimer()">Сброс</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Чеклист Band 8.0–9.0 перед сдачей</h3>
+        <label class="check-item"><input type="checkbox" /> <span><b>Task Response:</b> дан чёткий ответ на все части вопроса, есть позиция и аргументы с примерами.</span></label>
+        <label class="check-item"><input type="checkbox" /> <span><b>Coherence &amp; Cohesion:</b> логичные абзацы (1 идея = 1 абзац), естественные связки (не злоупотребляю <i>Moreover</i> в каждом предложении).</span></label>
+        <label class="check-item"><input type="checkbox" /> <span><b>Lexical Resource:</b> точные академические коллокации, перефразирование темы, нет повторов простых слов (<i>good, bad, very</i>).</span></label>
+        <label class="check-item"><input type="checkbox" /> <span><b>Grammar Range:</b> сложные предложения, пассив, условные, причастные обороты / инверсия без ошибок.</span></label>
+        <label class="check-item"><input type="checkbox" /> <span><b>Объём:</b> ≥ 150 слов (Task 1) или ≥ 250 слов (Task 2).</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>Твой ответ</h3>
+        <div class="stat-pill">Слов: <strong id="wordCount">0</strong> <span id="wordGoal">/ 250 min</span></div>
+      </div>
+      <textarea id="essayInput" placeholder="Start writing your IELTS essay here..." oninput="updateWordCount()"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveEssay()">💾 Сохранить черновик</button>
+        <button class="btn btn-success" onclick="copyForAI()">📋 Скопировать для проверки ИИ</button>
+        <button class="btn" onclick="document.getElementById('essayInput').value=''; updateWordCount();">Очистить поле</button>
+      </div>
+      <div id="savedEssaysList" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- 5. IELTS SPEAKING -->
+  <section class="panel" id="panel-speaking">
+    <div class="grid-2">
+      <div class="card">
+        <h2>IELTS Speaking Simulator</h2>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="generateSpeaking(1)">Part 1 (Вопросы)</button>
+          <button class="btn btn-primary" onclick="generateSpeaking(2)">Part 2 (Cue Card)</button>
+          <button class="btn btn-primary" onclick="generateSpeaking(3)">Part 3 (Дискуссия)</button>
+        </div>
+
+        <div class="reading-passage" id="speakingPromptBox">
+          Нажми на кнопку выше, чтобы сгенерировать вопрос экзаменатора.
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <div>
+            <div class="small" id="speakingPhase">Режим таймера</div>
+            <div class="timer-display" id="speakingTimer">02:00</div>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn" onclick="speakText(currentSpeakingText)">🔊 Озвучить</button>
+            <button class="btn btn-success" onclick="startSpeakingCue()">▶ 1 мин + 2 мин</button>
+            <button class="btn" onclick="stopSpeakingTimer()">Стоп</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Фразы для Fluency &amp; Coherence (Band 8+)</h3>
+        <p class="small">Чтобы выиграть время и звучать естественно (C1–C2):</p>
+        <div style="margin-top:10px;">
+          <div class="phrase-chip">That’s a fascinating question — let me think for a second.</div>
+          <div class="phrase-chip">It’s a bit of a double-edged sword, to be honest.</div>
+          <div class="phrase-chip">On the whole, I’d lean towards the view that…</div>
+          <div class="phrase-chip">To put it another way…</div>
+          <div class="phrase-chip">I haven’t really given it much thought, though I suppose…</div>
+          <div class="phrase-chip">Broadly speaking, there are two sides to this issue.</div>
+          <div class="phrase-chip">What strikes me most is that…</div>
+          <div class="phrase-chip">It boils down to a balance between…</div>
+        </div>
+        <p class="small" style="margin-top:14px;">💡 Практика: запиши свой 2-минутный ответ на диктофон, затем прослушай и выпиши 3 фразы, которые можно заменить на более точные (C1–C2).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. READING & RESOURCES -->
+  <section class="panel" id="panel-reading">
+    <div class="card">
+      <h2>IELTS Academic Reading (мини-тренировка C1–C2)</h2>
+      <p class="muted">Прочитай академический отрывок и ответь на вопросы в формате экзамена (True / False / Not Given и Multiple Choice).</p>
+      <div class="reading-passage" style="margin-top:12px;">
+        <p><b>Urban Green Spaces and Cognitive Restoration</b></p>
+        <p>Over the past two decades, a burgeoning body of environmental psychology research has demonstrated that access to urban greenery does far more than merely improve city aesthetics. Studies conducted across densely populated European and East Asian metropolises consistently suggest that brief exposure to parks, tree-lined avenues, or community gardens facilitates what researchers term “directed attention restoration.” Whereas busy streets bombard pedestrians with intrusive stimuli requiring constant mental filtering, natural settings offer gentle fascination that allows overworked cognitive circuits to recover.</p>
+        <p>Crucially, however, epidemiologists warn against assuming that green space automatically eliminates socioeconomic health disparities. In several major cities, the creation of prestigious waterfront parks has inadvertently accelerated gentrification, pushing up rents and displacing the very low-income residents who stood to benefit most from improved environmental quality. Consequently, modern urban planners increasingly advocate for “just green enough” strategies — modest, distributed pocket parks integrated into existing neighbourhoods rather than monumental flagship projects designed primarily to attract real estate investment.</p>
+        <p>Despite lingering debates over funding mechanisms, the economic case for green infrastructure appears increasingly compelling. Municipal analyses indicate that modest upfront expenditure on tree canopies yields substantial long-term savings by mitigating the urban heat island effect, reducing stormwater runoff, and lowering rates of stress-related absenteeism.</p>
+      </div>
+
+      <div id="readingQuestions"></div>
+    </div>
+
+    <div class="card">
+      <h3>Лучшие бесплатные ресурсы для Listening &amp; полных экзаменов</h3>
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <p><b>🎧 Listening (A2 → C2):</b></p>
+          <ul style="margin:8px 0 0 18px;" class="muted">
+            <li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener">BBC 6 Minute English</a> — идеальный мост B1→C1</li>
+            <li><a href="https://www.ted.com/talks" target="_blank" rel="noopener">TED Talks</a> — академические акценты + транскрипты (C1–C2)</li>
+            <li><a href="https://www.economist.com/podcasts" target="_blank" rel="noopener">The Economist Podcasts</a> — уровень C2 / IELTS Band 9</li>
+          </ul>
+        </div>
+        <div>
+          <p><b>📝 Официальные материалы IELTS:</b></p>
+          <ul style="margin:8px 0 0 18px;" class="muted">
+            <li><a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions" target="_blank" rel="noopener">IELTS.org Sample Questions</a> — официальные тесты</li>
+            <li><a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests" target="_blank" rel="noopener">British Council Practice Tests</a></li>
+            <li><a href="https://www.cambridgeenglish.org/learning-english/activities-for-learners/" target="_blank" rel="noopener">Cambridge English Activities</a> — уровни A1–C2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Готово!</div>
+
+<script>
+  const STORAGE_KEY = "apex_english_c2_ielts_v1";
+
+  const ROADMAP_ITEMS = [
+    { id: "r1", level: "A1–A2", title: "Базовая грамматика: Present/Past/Future Simple, Continuous, базовые модальные глаголы и предлоги" },
+    { id: "r2", level: "A2–B1", title: "2000 самых частых слов + уверенный пересказ повседневных ситуаций (IELTS 4.5–5.0)" },
+    { id: "r3", level: "B1–B2", title: "Все времена Active & Passive, Conditionals 0–3, Reported Speech, фразовые глаголы" },
+    { id: "r4", level: "B2", title: "Понимание подкастов и статей без субтитров; первые эссе по структуре IELTS (5.5–6.5)" },
+    { id: "r5", level: "C1", title: "Академическая лексика (AWL), коллокации, идиомы и нюансы стиля (formal vs informal)" },
+    { id: "r6", level: "C1", title: "Сложная грамматика: Inversion, Cleft Sentences, Mixed Conditionals, Participle Clauses" },
+    { id: "r7", level: "C1–C2", title: "Свободное чтение The Economist / научных статей и понимание оттенков смысла, иронии, импликаций" },
+    { id: "r8", level: "C2", title: "Естественная речь без пауз, точный подбор синонимов, регистр и связность на уровне носителя" },
+    { id: "r9", level: "IELTS", title: "Listening: стабильно 36+/40 правильных ответов на реальных таймингах (Band 8.0–9.0)" },
+    { id: "r10", level: "IELTS", title: "Reading: освоены все типы (T/F/NG, Matching Headings, Summary Completion) за 60 минут" },
+    { id: "r11", level: "IELTS", title: "Writing Task 1 & 2: уверенные 150/250+ слов за 20/40 мин с проверкой по 4 критериям" },
+    { id: "r12", level: "IELTS", title: "Speaking: пройдено 10 полных мок-интервью (Part 1–3) без заученных шаблонов" }
+  ];
+
+  const DEFAULT_WORDS = [
+    { id: "w1", word: "ubiquitous", ipa: "/juːˈbɪk.wɪ.təs/", level: "C1 • Academic", trans: "вездесущий, повсеместный", def: "Present, appearing, or found everywhere.", ex: "Smartphones have become ubiquitous in modern urban life." },
+    { id: "w2", word: "mitigate", ipa: "/ˈmɪt.ɪ.ɡeɪt/", level: "C1 • IELTS 8+", trans: "смягчать, ослаблять (ущерб/риск)", def: "Make less severe, serious, or painful.", ex: "Urban tree canopies help mitigate the heat island effect." },
+    { id: "w3", word: "exacerbate", ipa: "/ɪɡˈzæs.ə.beɪt/", level: "C2 • Academic", trans: "усугублять, обострять", def: "Make a problem, bad situation, or negative feeling worse.", ex: "Unchecked inflation tends to exacerbate social inequality." },
+    { id: "w4", word: "burgeoning", ipa: "/ˈbɜː.dʒən.ɪŋ/", level: "C1 • IELTS Reading", trans: "стремительно растущий, бурно развивающийся", def: "Begin to grow or increase rapidly; flourish.", ex: "There is a burgeoning demand for renewable energy specialists." },
+    { id: "w5", word: "unprecedented", ipa: "/ʌnˈpres.ɪ.den.tɪd/", level: "C1 • Writing", trans: "беспрецедентный", def: "Never done or known before.", ex: "The pandemic triggered unprecedented shifts in remote work." },
+    { id: "w6", word: "detrimental", ipa: "/ˌdet.rɪˈmen.təl/", level: "C1 • IELTS 8+", trans: "пагубный, вредный", def: "Tending to cause harm.", ex: "Excessive screen time can have a detrimental impact on sleep." },
+    { id: "w7", word: "ameliorate", ipa: "/əˈmiː.li.ə.reɪt/", level: "C2 • Formal", trans: "улучшать, исправлять (негативную ситуацию)", def: "Make something bad or unsatisfactory better.", ex: "Targeted subsidies may ameliorate the housing crisis." },
+    { id: "w8", word: "pivotal", ipa: "/ˈpɪv.ə.təl/", level: "C1 • Academic", trans: "ключевой, переломный", def: "Of crucial importance in relation to the development of something.", ex: "Early childhood education plays a pivotal role in cognitive growth." },
+    { id: "w9", word: "ephemeral", ipa: "/ɪˈfem.ər.əl/", level: "C2 • Literary", trans: "недолговечный, мимолётный", def: "Lasting for a very short time.", ex: "Fame on social media often proves remarkably ephemeral." },
+    { id: "w10", word: "corroborate", ipa: "/kəˈrɒb.ə.reɪt/", level: "C2 • Academic", trans: "подтверждать (фактами/данными)", def: "Confirm or give support to a statement or theory.", ex: "Independent trials corroborated the researchers' initial findings." },
+    { id: "w11", word: "complacent", ipa: "/kəmˈpleɪ.sənt/", level: "C1 • Speaking", trans: "самодовольный, благодушный (переставший стараться)", def: "Showing uncritical satisfaction with oneself or one's achievements.", ex: "Companies cannot afford to grow complacent in a volatile market." },
+    { id: "w12", word: "ramification", ipa: "/ˌræm.ɪ.fɪˈkeɪ.ʃən/", level: "C2 • Writing", trans: "последствие, разветвлённый эффект", def: "A complex or unwelcome consequence of an action or event.", ex: "Policymakers must consider the long-term ramifications of automation." },
+    { id: "w13", word: "salient", ipa: "/ˈseɪ.li.ənt/", level: "C2 • Academic", trans: "наиболее заметный, существенный", def: "Most noticeable or important.", ex: "The report highlights three salient features of the labour market." },
+    { id: "w14", word: "viable", ipa: "/ˈvaɪ.ə.bəl/", level: "C1 • IELTS 8+", trans: "жизнеспособный, реализуемый", def: "Capable of working successfully; feasible.", ex: "Solar power is now a financially viable alternative to coal." },
+    { id: "w15", word: "scrutinize", ipa: "/ˈskruː.tɪ.naɪz/", level: "C1 • Academic", trans: "пристально изучать, тщательно проверять", def: "Examine or inspect closely and thoroughly.", ex: "Financial regulators closely scrutinize cross-border transactions." },
+    { id: "w16", word: "double-edged sword", ipa: "/ˌdʌb.əlˌedʒd ˈsɔːd/", level: "C1 • Idiom", trans: "палка о двух концах", def: "Something that has both favourable and unfavourable consequences.", ex: "Artificial intelligence is widely regarded as a double-edged sword." },
+    { id: "w17", word: "alleviate", ipa: "/əˈliː.vi.eɪt/", level: "C1 • Writing", trans: "облегчать (боль, проблему, бедность)", def: "Make suffering, deficiency, or a problem less severe.", ex: "Expanding public transit helps alleviate chronic traffic congestion." },
+    { id: "w18", word: "paradigm shift", ipa: "/ˈpær.ə.daɪm ʃɪft/", level: "C2 • Collocation", trans: "смена парадигмы, коренной сдвиг", def: "A fundamental change in approach or underlying assumptions.", ex: "mRNA vaccines marked a paradigm shift in modern medicine." },
+    { id: "w19", word: "pragmatic", ipa: "/præɡˈmæt.ɪk/", level: "C1 • Speaking", trans: "прагматичный, практичный", def: "Dealing with things sensibly and realistically.", ex: "The committee adopted a pragmatic approach to budget cuts." },
+    { id: "w20", word: "yield results", ipa: "/jiːld rɪˈzʌlts/", level: "C1 • Collocation", trans: "приносить результаты / плоды", def: "Produce or provide positive outcomes.", ex: "Long-term investment in research rarely fails to yield results." }
+  ];
+
+  const QUIZ_QUESTIONS = [
+    {
+      topic: "Inversion (C1–C2)",
+      q: "________ such a compelling analysis of the global housing crisis.",
+      options: [
+        "Rarely I have read",
+        "Rarely have I read",
+        "I rarely have read it",
+        "Have I rarely read"
+      ],
+      answer: 1,
+      exp: "После отрицательных/ограничительных наречий в начале предложения (Rarely, Seldom, Never, Little) используется инверсия: вспомогательный глагол ставится перед подлежащим → Rarely have I read."
+    },
+    {
+      topic: "Cleft Sentences (C1)",
+      q: "________ economists most is the growing gap between productivity and wages.",
+      options: [
+        "That worries",
+        "It worries what",
+        "What worries",
+        "Which worries"
+      ],
+      answer: 2,
+      exp: "Wh-cleft sentence («то, что...»): What + verb + is/was... позволяет сделать академический акцент на главной мысли (отличный приём для IELTS Writing Task 2)."
+    },
+    {
+      topic: "Mixed Conditionals (C1–C2)",
+      q: "Had the municipality invested in flood defences earlier, the district ________ underwater today.",
+      options: [
+        "would not be",
+        "would not have been",
+        "will not be",
+        "had not been"
+      ],
+      answer: 0,
+      exp: "Смешанное условное (3→2): условие в прошлом (Had + V3 = If it had invested), результат в настоящем (today → would not be)."
+    },
+    {
+      topic: "Subjunctive Mood (C2)",
+      q: "The committee insisted that the final report ________ submitted before Friday.",
+      options: ["is", "be", "was", "would be"],
+      answer: 1,
+      exp: "После глаголов требования/рекомендации (insist, demand, recommend, suggest) в формальном стиле используется сослагательное наклонение: голый инфинитив be."
+    },
+    {
+      topic: "Preposition Collocation (C1)",
+      q: "An overly noisy open-plan office is rarely conducive ________ deep concentration.",
+      options: ["for", "to", "with", "at"],
+      answer: 1,
+      exp: "Устойчивое сочетание: be conducive to something («способствовать чему-либо»)."
+    },
+    {
+      topic: "Formal Concession (C1–C2)",
+      q: "________ the initial setback, the startup secured Series A funding within six months.",
+      options: ["Although", "Despite", "Even though", "Whereas"],
+      answer: 1,
+      exp: "После Despite (или In spite of) ставится существительное/герундий (the initial setback), тогда как Although / Even though / Whereas требуют полноценного предложения (подлежащее + сказуемое)."
+    },
+    {
+      topic: "Participle Clause (C1)",
+      q: "________ all the empirical data, the authors revised their hypothesis.",
+      options: [
+        "Having reviewed",
+        "Have reviewed",
+        "Reviewed",
+        "Being review"
+      ],
+      answer: 0,
+      exp: "Перфектное причастие (Having + V3) показывает действие, завершённое до основного глагола в главном предложении. Повышает оценку Grammatical Range."
+    },
+    {
+      topic: "Emphasis with Little (C2)",
+      q: "Little ________ that the new policy would spark nationwide protests.",
+      options: [
+        "they knew",
+        "did they know",
+        "knew they",
+        "they did know"
+      ],
+      answer: 1,
+      exp: "Little в значении «совсем не / едва ли» в начале предложения требует инверсии в Past Simple: Little did they know."
+    },
+    {
+      topic: "Nuanced Vocabulary (C2)",
+      q: "The legislation was introduced to ________ the negative effects of single-use plastics.",
+      options: ["effect", "mitigate", "escalate", "aggravate"],
+      answer: 1,
+      exp: "Mitigate = смягчать/уменьшать ущерб. Escalate и aggravate имеют противоположный смысл («усиливать проблему»), а effect как глагол означает «осуществлять»."
+    },
+    {
+      topic: "Academic Linker (C2)",
+      q: "The intervention proved effective, ________ costly to maintain over a decade.",
+      options: ["albeit", "despite", "moreover", "thus"],
+      answer: 0,
+      exp: "Albeit = «хотя и / пусть и» — элегантное слово C2, которое ставится перед прилагательным, наречием или краткой фразой."
+    }
+  ];
+
+  const WRITING_PROMPTS = [
+    {
+      id: "t2_1", type: "Task 2", mins: 40, goal: 250,
+      title: "Task 2 • Technology & Education",
+      text: "Some people believe that artificial intelligence tutors will eventually replace human teachers in schools and universities. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    },
+    {
+      id: "t2_2", type: "Task 2", mins: 40, goal: 250,
+      title: "Task 2 • Environment & Economy",
+      text: "Many argue that the most effective way to tackle climate change is to impose higher taxes on fossil fuels and air travel, while others believe governments should invest primarily in technological innovation. Discuss both views and give your own opinion."
+    },
+    {
+      id: "t2_3", type: "Task 2", mins: 40, goal: 250,
+      title: "Task 2 • Remote Work & Cities",
+      text: "In many countries, an increasing number of people are choosing to work remotely rather than commute to city-centre offices. Do the advantages of this trend outweigh the disadvantages?"
+    },
+    {
+      id: "t1_1", type: "Task 1", mins: 20, goal: 150,
+      title: "Task 1 • Academic Overview Practice (Energy Mix)",
+      text: "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nData summary (share of electricity generation in Country X):\n• 2000: Coal 55%, Gas 25%, Hydro 12%, Wind/Solar 3%, Nuclear 5%.\n• 2010: Coal 42%, Gas 30%, Hydro 12%, Wind/Solar 11%, Nuclear 5%.\n• 2025: Coal 18%, Gas 26%, Hydro 11%, Wind/Solar 39%, Nuclear 6%."
+    }
+  ];
+
+  const SPEAKING_PROMPTS = {
+    1: [
+      "Let’s talk about your daily routine. Has it changed much over the last few years?",
+      "Do you prefer working or studying in a quiet environment or with background noise? Why?",
+      "What kind of news do you follow most closely, and where do you usually read it?",
+      "Is there a skill you’ve always wanted to learn but haven’t had the time for yet?"
+    ],
+    2: [
+      "Describe a challenging decision you had to make that turned out well.\nYou should say:\n• what the decision was\n• when and why you had to make it\n• what options you considered\n• and explain why you feel it was the right choice.",
+      "Describe a piece of technology that has significantly changed how you learn or work.\nYou should say:\n• what it is\n• how you first started using it\n• how it helps you on a regular basis\n• and explain whether it has any drawbacks.",
+      "Describe a place in your city where you like to go to relax or think clearly.\nYou should say:\n• where it is\n• how often you go there\n• what you usually do there\n• and explain why this place appeals to you."
+    ],
+    3: [
+      "Why do you think some people struggle to adapt to rapid technological change?",
+      "Do governments have a moral responsibility to regulate artificial intelligence, or does regulation stifle innovation?",
+      "In what ways might urbanization reshape social relationships over the next 30 years?",
+      "Should higher education focus more on practical employability or on broad critical thinking?"
+    ]
+  };
+
+  const READING_QUESTIONS = [
+    {
+      q: "1. [T/F/NG] Researchers suggest that urban parks only improve the visual appearance of cities.",
+      options: ["TRUE", "FALSE", "NOT GIVEN"],
+      answer: 1,
+      exp: "FALSE. В тексте прямо сказано: «does far more than merely improve city aesthetics» (приносит гораздо больше пользы, чем просто улучшает эстетику)."
+    },
+    {
+      q: "2. [T/F/NG] Creating large flagship parks has occasionally forced poorer residents to move away.",
+      options: ["TRUE", "FALSE", "NOT GIVEN"],
+      answer: 0,
+      exp: "TRUE. Абзац 2: «accelerated gentrification, pushing up rents and displacing the very low-income residents...»."
+    },
+    {
+      q: "3. [T/F/NG] Pocket parks cost exactly half as much to build as waterfront parks.",
+      options: ["TRUE", "FALSE", "NOT GIVEN"],
+      answer: 2,
+      exp: "NOT GIVEN. В тексте упоминаются modest upfront expenditure, но нет никакой цифры «ровно в два раза дешевле»."
+    },
+    {
+      q: "4. [MCQ] According to the final paragraph, tree canopies save municipalities money partly by:",
+      options: [
+        "attracting international tourists",
+        "reducing the urban heat island effect and stormwater runoff",
+        "eliminating the need for public healthcare",
+        "increasing commercial property taxes directly"
+      ],
+      answer: 1,
+      exp: "Правильный вариант B — дословно подтверждается в последнем предложении текста."
+    }
+  ];
+
+  // State Management
+  let state = loadState();
+  let currentCard = null;
+  let cardFlipped = false;
+  let qIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = 0;
+  let writingTimerId = null;
+  let writingSeconds = 40 * 60;
+  let speakingTimerId = null;
+  let currentSpeakingText = "";
+
+  function defaultState() {
+    return {
+      roadmapDone: {},
+      xp: 0,
+      streak: 1,
+      lastVisit: new Date().toDateString(),
+      customWords: [],
+      srs: {},
+      essays: []
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = Object.assign(defaultState(), JSON.parse(raw));
+      const today = new Date().toDateString();
+      if (parsed.lastVisit !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toDateString();
+        parsed.streak = parsed.lastVisit === yesterday ? (parsed.streak || 0) + 1 : 1;
+        parsed.lastVisit = today;
+      }
+      return parsed;
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    updateHeader();
+  }
+
+  function addXP(amount) {
+    state.xp = (state.xp || 0) + amount;
+    saveState();
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function updateHeader() {
+    document.getElementById("streakCount").textContent = state.streak || 1;
+    document.getElementById("xpCount").textContent = state.xp || 0;
+    const done = ROADMAP_ITEMS.filter(i => state.roadmapDone[i.id]).length;
+    const pct = Math.round((done / ROADMAP_ITEMS.length) * 100);
+    document.getElementById("overallPct").textContent = pct + "%";
+    document.getElementById("roadmapBar").style.width = pct + "%";
+    document.getElementById("roadmapLabel").textContent = `${done} из ${ROADMAP_ITEMS.length} этапов выполнено (${pct}%)`;
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  function switchTab(id) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
+  }
+
+  // Roadmap
+  function renderRoadmap() {
+    const el = document.getElementById("roadmapList");
+    el.innerHTML = ROADMAP_ITEMS.map(item => {
+      const checked = !!state.roadmapDone[item.id];
+      const badgeCls = item.level === "IELTS" ? "badge badge-ielts" : "badge";
+      return `
+        <label class="check-item ${checked ? "done" : ""}">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleRoadmap('${item.id}')" />
+          <div><span class="${badgeCls}">${escapeHtml(item.level)}</span>${escapeHtml(item.title)}</div>
+        </label>
+      `;
+    }).join("");
+    updateHeader();
+  }
+
+  function toggleRoadmap(id) {
+    state.roadmapDone[id] = !state.roadmapDone[id];
+    if (state.roadmapDone[id]) {
+      addXP(20);
+      showToast("+20 XP за новый этап!");
+    } else {
+      saveState();
+    }
+    renderRoadmap();
+  }
+
+  function resetProgress() {
+    if (!confirm("Точно сбросить весь прогресс, XP и сохранённые черновики?")) return;
+    state = defaultState();
+    saveState();
+    renderRoadmap();
+    pickNextCard();
+    renderEssays();
+    showToast("Прогресс сброшен");
+  }
+
+  // Vocabulary SRS
+  function allWords() {
+    return [...DEFAULT_WORDS, ...(state.customWords || [])];
+  }
+
+  function pickNextCard() {
+    const words = allWords();
+    const now = Date.now();
+    const due = words.filter(w => !state.srs[w.id] || state.srs[w.id].due <= now);
+    document.getElementById("dueCount").textContent = due.length;
+    document.getElementById("totalWordsCount").textContent = words.length;
+
+    const pool = due.length > 0 ? due : words;
+    currentCard = pool[Math.floor(Math.random() * pool.length)];
+    cardFlipped = false;
+
+    document.getElementById("fcLevel").textContent = currentCard.level || "C1–C2";
+    document.getElementById("fcWord").textContent = currentCard.word;
+    document.getElementById("fcIpa").textContent = currentCard.ipa || "";
+    document.getElementById("fcTranslation").textContent = currentCard.trans;
+    document.getElementById("fcDef").textContent = currentCard.def || "";
+    document.getElementById("fcExample").textContent = currentCard.ex || "";
+    document.getElementById("fcBack").style.display = "none";
+    document.getElementById("fcHint").textContent = "Нажми, чтобы перевернуть карточку";
+  }
+
+  function flipCard() {
+    if (!currentCard) return;
+    cardFlipped = !cardFlipped;
+    document.getElementById("fcBack").style.display = cardFlipped ? "block" : "none";
+    document.getElementById("fcHint").textContent = cardFlipped
+      ? "Выбери оценку ниже, чтобы запланировать следующее повторение"
+      : "Нажми, чтобы перевернуть карточку";
+  }
+
+  function rateCard(quality) {
+    if (!currentCard) return;
+    const now = Date.now();
+    const prev = state.srs[currentCard.id] || { reps: 0, due: 0 };
+    const DAY = 86400000;
+    let nextDue = now;
+    let reps = prev.reps;
+
+    if (quality === 1) { reps = 0; nextDue = now + 30 * 1000; }
+    else if (quality === 2) { reps = Math.max(1, reps); nextDue = now + 10 * 60 * 1000; addXP(3); }
+    else if (quality === 3) { reps += 1; nextDue = now + Math.min(reps, 7) * 3 * DAY; addXP(5); }
+    else { reps += 2; nextDue = now + 14 * DAY; addXP(10); }
+
+    state.srs[currentCard.id] = { reps, due: nextDue };
+    saveState();
+    pickNextCard();
+  }
+
+  function addCustomWord() {
+    const word = document.getElementById("newWord").value.trim();
+    const trans = document.getElementById("newTrans").value.trim();
+    const level = document.getElementById("newLevel").value.trim() || "Custom";
+    const ex = document.getElementById("newEx").value.trim();
+    if (!word || !trans) { showToast("Заполни слово и перевод"); return; }
+
+    state.customWords.push({
+      id: "c_" + Date.now(), word, trans, level, def: "", ex, ipa: ""
+    });
+    document.getElementById("newWord").value = "";
+    document.getElementById("newTrans").value = "";
+    document.getElementById("newEx").value = "";
+    addXP(5);
+    showToast("Слово добавлено! (+5 XP)");
+    pickNextCard();
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    if (!("speechSynthesis" in window)) {
+      showToast("Озвучка не поддерживается в этом браузере");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+  }
+  function speakWord() { if (currentCard) speakText(currentCard.word); }
+  function speakExample() { if (currentCard && currentCard.ex) speakText(currentCard.ex); }
+
+  // Grammar Quiz
+  function renderQuestion() {
+    const q = QUIZ_QUESTIONS[qIndex];
+    document.getElementById("qTopic").textContent = q.topic;
+    document.getElementById("qProgress").textContent = `Вопрос ${qIndex + 1} из ${QUIZ_QUESTIONS.length}`;
+    document.getElementById("qText").textContent = q.q;
+    document.getElementById("qExplanation").innerHTML = "";
+
+    const opts = document.getElementById("qOptions");
+    opts.innerHTML = q.options.map((opt, idx) =>
+      `<button class="quiz-option" onclick="selectAnswer(${idx}, this)">${escapeHtml(opt)}</button>`
+    ).join("");
+  }
+
+  function selectAnswer(idx, btn) {
+    const q = QUIZ_QUESTIONS[qIndex];
+    const buttons = document.querySelectorAll("#qOptions .quiz-option");
+    buttons.forEach(b => b.disabled = true);
+    quizAnswered++;
+
+    if (idx === q.answer) {
+      btn.classList.add("correct");
+      quizScore++;
+      addXP(8);
+    } else {
+      btn.classList.add("wrong");
+      buttons[q.answer].classList.add("correct");
+    }
+
+    document.getElementById("quizScore").textContent = quizScore;
+    document.getElementById("quizAnswered").textContent = quizAnswered;
+    document.getElementById("qExplanation").innerHTML = `<div class="explanation"><b>Разбор:</b> ${escapeHtml(q.exp)}</div>`;
+  }
+
+  function nextQuestion() {
+    qIndex = (qIndex + 1) % QUIZ_QUESTIONS.length;
+    renderQuestion();
+  }
+
+  function resetQuiz() {
+    qIndex = 0; quizScore = 0; quizAnswered = 0;
+    document.getElementById("quizScore").textContent = "0";
+    document.getElementById("quizAnswered").textContent = "0";
+    renderQuestion();
+  }
+
+  // Writing
+  function initWriting() {
+    const sel = document.getElementById("writingSelect");
+    sel.innerHTML = WRITING_PROMPTS.map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join("");
+    loadWritingPrompt();
+    renderEssays();
+  }
+
+  function getSelectedWriting() {
+    const id = document.getElementById("writingSelect").value;
+    return WRITING_PROMPTS.find(p => p.id === id) || WRITING_PROMPTS[0];
+  }
+
+  function loadWritingPrompt() {
+    const p = getSelectedWriting();
+    document.getElementById("writingPromptBox").innerHTML = escapeHtml(p.text).replace(/\n/g, "<br>");
+    document.getElementById("wordGoal").textContent = `/ ${p.goal} min`;
+    stopWritingTimer();
+    writingSeconds = p.mins * 60;
+    renderWritingTimer();
+    updateWordCount();
+  }
+
+  function updateWordCount() {
+    const text = document.getElementById("essayInput").value.trim();
+    const count = text ? text.split(/\s+/).length : 0;
+    const goal = getSelectedWriting().goal;
+    const el = document.getElementById("wordCount");
+    el.textContent = count;
+    el.style.color = count >= goal ? "var(--success)" : "var(--accent)";
+  }
+
+  function renderWritingTimer() {
+    const m = String(Math.floor(writingSeconds / 60)).padStart(2, "0");
+    const s = String(writingSeconds % 60).padStart(2, "0");
+    document.getElementById("writingTimer").textContent = `${m}:${s}`;
+  }
+
+  function stopWritingTimer() {
+    if (writingTimerId) { clearInterval(writingTimerId); writingTimerId = null; }
+    document.getElementById("writingTimerBtn").textContent = "Старт";
+  }
+
+  function toggleWritingTimer() {
+    if (writingTimerId) { stopWritingTimer(); return; }
+    document.getElementById("writingTimerBtn").textContent = "Пауза";
+    writingTimerId = setInterval(() => {
+      if (writingSeconds > 0) {
+        writingSeconds--;
+        renderWritingTimer();
+      } else {
+        stopWritingTimer();
+        showToast("⏰ Время на письмо вышло!");
+      }
+    }, 1000);
+  }
+
+  function resetWritingTimer() {
+    stopWritingTimer();
+    writingSeconds = getSelectedWriting().mins * 60;
+    renderWritingTimer();
+  }
+
+  function saveEssay() {
+    const text = document.getElementById("essayInput").value.trim();
+    if (!text) { showToast("Сначала напиши текст эссе"); return; }
+    const p = getSelectedWriting();
+    const words = text.split(/\s+/).length;
+    state.essays.unshift({
+      id: Date.now(), title: p.title, date: new Date().toLocaleDateString("ru-RU"), words, text
+    });
+    if (state.essays.length > 10) state.essays = state.essays.slice(0, 10);
+    addXP(25);
+    renderEssays();
+    showToast("Черновик сохранён! (+25 XP)");
+  }
+
+  function renderEssays() {
+    const el = document.getElementById("savedEssaysList");
+    if (!state.essays || state.essays.length === 0) {
+      el.innerHTML = `<p class="small">Сохранённых черновиков пока нет.</p>`;
+      return;
+    }
+    el.innerHTML = `<h3>Сохранённые черновики</h3>` + state.essays.map(e => `
+      <div class="saved-essay">
+        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <b>${escapeHtml(e.title)}</b>
+          <span class="small">${escapeHtml(e.date)} • ${e.words} слов</span>
+        </div>
+        <p class="small" style="margin-top:6px;">${escapeHtml(e.text.slice(0, 180))}${e.text.length > 180 ? "…" : ""}</p>
+        <div class="btn-row">
+          <button class="btn" onclick="loadEssay(${e.id})">Открыть в редакторе</button>
+          <button class="btn btn-danger" onclick="deleteEssay(${e.id})">Удалить</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function loadEssay(id) {
+    const found = state.essays.find(e => e.id === id);
+    if (found) {
+      document.getElementById("essayInput").value = found.text;
+      updateWordCount();
+      showToast("Черновик загружен");
+    }
+  }
+
+  function deleteEssay(id) {
+    state.essays = state.essays.filter(e => e.id !== id);
+    saveState();
+    renderEssays();
+  }
+
+  function copyForAI() {
+    const p = getSelectedWriting();
+    const text = document.getElementById("essayInput").value.trim();
+    if (!text) { showToast("Поле ответа пустое"); return; }
+    const bundle = `Проверь моё эссе IELTS Academic ${p.type} строго по 4 критериям (TR/TA, CC, LR, GRA), поставь ориентировочный Band, выпиши ошибки и дай улучшенную версию уровня C2 / Band 8.5–9.0.\n\nТема:\n${p.text}\n\nМой ответ:\n${text}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bundle)
+        .then(() => showToast("Скопировано! Вставь в чат со мной"))
+        .catch(() => fallbackCopy(bundle));
+    } else {
+      fallbackCopy(bundle);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("Скопировано! Вставь в чат со мной"); } catch { showToast("Не удалось скопировать"); }
+    document.body.removeChild(ta);
+  }
+
+  // Speaking
+  function generateSpeaking(part) {
+    const list = SPEAKING_PROMPTS[part];
+    const picked = list[Math.floor(Math.random() * list.length)];
+    currentSpeakingText = picked;
+    document.getElementById("speakingPromptBox").innerHTML =
+      `<span class="badge badge-ielts">Speaking Part ${part}</span><div style="margin-top:8px;">${escapeHtml(picked).replace(/\n/g, "<br>")}</div>`;
+  }
+
+  function stopSpeakingTimer() {
+    if (speakingTimerId) { clearInterval(speakingTimerId); speakingTimerId = null; }
+    document.getElementById("speakingPhase").textContent = "Таймер остановлен";
+  }
+
+  function startSpeakingCue() {
+    stopSpeakingTimer();
+    let prep = true;
+    let sec = 60;
+    document.getElementById("speakingPhase").textContent = "Подготовка (1 мин — делай заметки)";
+    renderSpeakTimer(sec);
+
+    speakingTimerId = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        if (prep) {
+          prep = false;
+          sec = 120;
+          document.getElementById("speakingPhase").textContent = "🎙️ Говори! (2 минуты)";
+          showToast("Подготовка окончена — начинай говорить!");
+        } else {
+          stopSpeakingTimer();
+          addXP(15);
+          showToast("Отлично! 2 минуты завершены (+15 XP)");
+          return;
+        }
+      }
+      renderSpeakTimer(sec);
+    }, 1000);
+  }
+
+  function renderSpeakTimer(s) {
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    document.getElementById("speakingTimer").textContent = `${mm}:${ss}`;
+  }
+
+  // Reading
+  function renderReading() {
+    const el = document.getElementById("readingQuestions");
+    el.innerHTML = READING_QUESTIONS.map((item, qi) => `
+      <div style="margin-bottom:18px;">
+        <p style="font-weight:600; margin-bottom:8px;">${escapeHtml(item.q)}</p>
+        <div id="rq-opts-${qi}">
+          ${item.options.map((opt, oi) =>
+            `<button class="quiz-option" onclick="answerReading(${qi}, ${oi}, this)">${escapeHtml(opt)}</button>`
+          ).join("")}
+        </div>
+        <div id="rq-exp-${qi}"></div>
+      </div>
+    `).join("");
+  }
+
+  function answerReading(qi, oi, btn) {
+    const item = READING_QUESTIONS[qi];
+    const buttons = document.querySelectorAll(`#rq-opts-${qi} .quiz-option`);
+    buttons.forEach(b => b.disabled = true);
+    if (oi === item.answer) {
+      btn.classList.add("correct");
+      addXP(10);
+    } else {
+      btn.classList.add("wrong");
+      buttons[item.answer].classList.add("correct");
+    }
+    document.getElementById(`rq-exp-${qi}`).innerHTML = `<div class="explanation">${escapeHtml(item.exp)}</div>`;
+  }
+
+  // Boot
+  renderRoadmap();
+  pickNextCard();
+  renderQuestion();
+  initWriting();
+  renderReading();
+  generateSpeaking(2);
+</script>
+</body>
+</html>
