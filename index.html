@@ -2,1276 +2,656 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ApexEnglish" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>ApexEnglish v3 — A2 → C2, Verbs, Phrasal, Slang &amp; IELTS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ApexEnglish v3 • A2 → C2 & IELTS</title>
   <style>
     :root {
-      --bg: #0f172a; --bg-elev: #1e293b; --bg-card: #162033; --border: #334155;
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
-      --success: #34d399; --warning: #fbbf24; --danger: #f87171; --radius: 14px;
+      --bg:#070d19; --card:#0f172a; --card-inner:#162033; --border:#1e293b; --border-light:#334155;
+      --text:#f8fafc; --muted:#94a3b8; --primary:#3b82f6; --green:#10b981;
+      --green-bg:rgba(16,185,129,.14); --amber:#f59e0b; --amber-bg:rgba(245,158,11,.14);
+      --red:#ef4444; --red-bg:rgba(239,68,68,.14); --blue-bg:rgba(59,130,246,.16); --radius:16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 55%);
-      color: var(--text); min-height: 100vh; line-height: 1.5;
-      padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
-    }
-    .app { max-width: 1120px; margin: 0 auto; padding: 16px 12px 72px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
-    }
-    .brand h1 {
-      font-size: 1.32rem;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .brand p { color: var(--muted); font-size: 0.82rem; }
-    .stats-bar { display: flex; gap: 7px; flex-wrap: wrap; }
-    .stat-pill {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px;
-      padding: 5px 11px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 4px;
-    }
-    .stat-pill strong { color: var(--accent); }
-
-    .level-bar {
-      display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      padding: 7px 9px; background: rgba(15,23,42,.75); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 12px;
-    }
-    .level-bar-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .lvl-btn {
-      background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .lvl-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0f172a; border-color: transparent; }
-    .lvl-hint { font-size: 0.78rem; color: var(--accent); margin-left: auto; white-space: nowrap; padding-left: 6px; }
-
-    nav.tabs {
-      display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px; margin-bottom: 16px;
-    }
-    .tab-btn {
-      background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; min-height: 40px; font-size: 0.84rem;
-      font-weight: 600; cursor: pointer; white-space: nowrap;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(56,189,248,.22), rgba(129,140,248,.22));
-      color: #fff; border-color: var(--accent);
-    }
-
-    .panel { display: none; animation: fadeIn .2s ease; }
-    .panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 13px; }
-    .card h2 { font-size: 1.12rem; margin-bottom: 6px; }
-    .card h3 { font-size: 0.98rem; margin-bottom: 8px; color: var(--accent); }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-    .small { font-size: 0.8rem; color: var(--muted); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 9px; }
-
-    .progress-wrap { background: #0b1220; border-radius: 999px; height: 11px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width .3s; }
-
-    button.btn {
-      background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 13px; min-height: 40px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
-    }
-    button.btn:active { transform: scale(0.98); }
-    button.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0f172a; border: none; }
-    button.btn-success { background: rgba(52,211,153,.18); border-color: var(--success); color: var(--success); }
-    button.btn-warning { background: rgba(251,191,36,.18); border-color: var(--warning); color: var(--warning); }
-    button.btn-danger  { background: rgba(248,113,113,.18); border-color: var(--danger); color: var(--danger); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
-
-    .check-item {
-      display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border: 1px solid var(--border);
-      border-radius: 10px; margin-bottom: 7px; background: rgba(15,23,42,.55); cursor: pointer; font-size: 0.9rem;
-    }
-    .check-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--success); flex-shrink: 0; }
-    .check-item.done { opacity: .7; text-decoration: line-through; border-color: rgba(52,211,153,.4); }
-
-    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: rgba(56,189,248,.16); color: var(--accent); margin-right: 5px; }
-    .badge-A2 { background: rgba(52,211,153,.18); color: #6ee7b7; }
-    .badge-B1 { background: rgba(56,189,248,.18); color: #7dd3fc; }
-    .badge-B2 { background: rgba(251,191,36,.18); color: #fde68a; }
-    .badge-C1 { background: rgba(167,139,250,.22); color: #ddd6fe; }
-    .badge-C2 { background: rgba(248,113,113,.2); color: #fecaca; }
-    .badge-UK { background: rgba(56,189,248,.22); color: #bae6fd; }
-    .badge-US { background: rgba(244,114,182,.22); color: #fbcfe8; }
-    .badge-ielts { background: rgba(129,140,248,.22); color: #c7d2fe; }
-
-    .flashcard {
-      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-      border: 2px solid var(--border); border-radius: 16px; min-height: 230px;
-      padding: 22px 16px; display: flex; flex-direction: column; justify-content: center;
-      align-items: center; text-align: center; cursor: pointer; user-select: none;
-    }
-    .fc-word { font-size: 1.8rem; font-weight: 800; margin: 10px 0 4px; }
-    .fc-translation { font-size: 1.22rem; font-weight: 700; color: var(--success); margin: 8px 0; }
-    .fc-example {
-      background: rgba(15,23,42,.75); border-left: 3px solid var(--accent-2);
-      padding: 9px 13px; border-radius: 8px; margin-top: 10px; font-style: italic; color: #e2e8f0; max-width: 580px;
-    }
-
-    input[type="text"], input[type="file"], textarea, select {
-      width: 100%; background: #0b1220; color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 16px; margin-top: 5px;
-    }
-    textarea { min-height: 170px; resize: vertical; line-height: 1.55; }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
-
-    .quiz-option {
-      display: block; width: 100%; text-align: left; background: #0b1220; border: 1px solid var(--border);
-      color: var(--text); border-radius: 10px; padding: 11px 13px; min-height: 44px; margin-bottom: 7px; cursor: pointer; font-size: 0.93rem;
-    }
-    .quiz-option.correct { border-color: var(--success); background: rgba(52,211,153,.16); color: #d1fae5; }
-    .quiz-option.wrong { border-color: var(--danger); background: rgba(248,113,113,.16); color: #fee2e2; }
-    .explanation { margin-top: 9px; padding: 10px 13px; border-radius: 10px; background: rgba(56,189,248,.1); border-left: 3px solid var(--accent); font-size: 0.89rem; }
-
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; max-height: 460px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(51,65,85,.7); }
-    th { background: #0b1220; color: var(--accent); position: sticky; top: 0; z-index: 2; }
-    tr:hover td { background: rgba(56,189,248,.05); }
-
-    .item-box { background: #0b1220; border: 1px solid var(--border); border-radius: 11px; padding: 12px; margin-bottom: 9px; }
-    .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .item-title { font-size: 1.02rem; font-weight: 700; color: #fff; }
-    .timer-display {
-      font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent);
-      padding: 5px 13px; background: #0b1220; border: 1px solid var(--border); border-radius: 10px; display: inline-block;
-    }
-    .reading-passage { background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 15px; line-height: 1.68; font-size: 0.93rem; color: #e2e8f0; margin-bottom: 12px; }
-    .reading-passage p { margin-bottom: 9px; } .reading-passage p:last-child { margin-bottom: 0; }
-    .phrase-chip { display: inline-block; background: rgba(129,140,248,.14); border: 1px solid rgba(129,140,248,.35); color: #e0e7ff; padding: 5px 9px; border-radius: 8px; font-size: 0.83rem; margin: 3px 4px 3px 0; }
-    .warn-box { background: rgba(251,191,36,.12); border-left: 3px solid var(--warning); padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; }
-    .toast {
-      position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(14px);
-      background: var(--success); color: #052e16; font-weight: 700; padding: 9px 16px; border-radius: 10px;
-      opacity: 0; pointer-events: none; transition: all .22s; z-index: 999; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    a { color: var(--accent); text-decoration: none; }
-    .saved-essay { border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-top: 9px; background: #0b1220; }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.48;padding-bottom:44px;}
+    .app{max-width:720px;margin:0 auto;padding:14px;}
+    .header-title{font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.3px;}
+    .header-sub{font-size:13px;color:var(--muted);margin:0 0 12px;}
+    .stats-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+    .stat-pill{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;}
+    .level-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none;}
+    .level-bar::-webkit-scrollbar{display:none;}
+    .level-label{font-size:13px;color:var(--muted);margin-right:4px;white-space:nowrap;}
+    .lvl-btn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s;}
+    .lvl-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .ielts-badge{background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);color:#93c5fd;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap;}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-bottom:6px;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:.15s;}
+    .tab-btn.active{background:#1d4ed8;border-color:#3b82f6;color:#fff;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;}
+    .card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+    .card-title{font-size:17px;font-weight:700;margin:0;}
+    .muted{color:var(--muted);font-size:13px;margin:0 0 12px;}
+    .progress-wrap{background:#090e1a;border:1px solid var(--border);border-radius:999px;height:10px;overflow:hidden;margin:10px 0 6px;}
+    .progress-fill{background:linear-gradient(90deg,#3b82f6,#10b981);height:100%;width:0%;transition:width .3s ease;}
+    .btn{background:var(--card-inner);border:1px solid var(--border-light);color:var(--text);border-radius:11px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;}
+    .btn:active{transform:scale(.98);}
+    .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .btn-green{background:#059669;border-color:#10b981;color:#fff;}
+    .btn-red{background:var(--red-bg);border-color:rgba(239,68,68,.45);color:#fca5a5;}
+    .btn-red-solid{background:#dc2626;border-color:#ef4444;color:#fff;animation:pulseMic 1.4s infinite;}
+    .btn-amber{background:var(--amber-bg);border-color:rgba(245,158,11,.45);color:#fcd34d;}
+    .btn-know{background:var(--green-bg);border-color:rgba(16,185,129,.45);color:#6ee7b7;}
+    .btn-perfect{background:var(--blue-bg);border-color:rgba(59,130,246,.45);color:#93c5fd;}
+    .btn-sm{padding:6px 10px;font-size:13px;border-radius:9px;}
+    .btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+    @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45);}50%{box-shadow:0 0 0 8px rgba(239,68,68,0);}}
+    .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase;}
+    .b-A2{background:rgba(16,185,129,.2);color:#34d399;}
+    .b-B1{background:rgba(59,130,246,.2);color:#60a5fa;}
+    .b-B2{background:rgba(245,158,11,.2);color:#fbbf24;}
+    .b-C1{background:rgba(168,85,247,.2);color:#c084fc;}
+    .b-C2{background:rgba(239,68,68,.2);color:#f87171;}
+    .b-UK{background:rgba(59,130,246,.2);color:#93c5fd;}
+    .b-US{background:rgba(239,68,68,.2);color:#fca5a5;}
+    .input,select,textarea{width:100%;background:#090f1d;border:1px solid var(--border-light);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;margin-bottom:10px;outline:none;}
+    .input:focus,select:focus,textarea:focus{border-color:var(--primary);}
+    .field-label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600;}
+    .milestone{display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--card-inner);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;}
+    .milestone input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);}
+    .flashcard{background:linear-gradient(145deg,#131d33,#0b1222);border:1px solid var(--border-light);border-radius:16px;padding:28px 18px;text-align:center;cursor:pointer;margin:12px 0;min-height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;}
+    .flash-word{font-size:28px;font-weight:800;margin:10px 0 6px;}
+    .flash-hint{font-size:13px;color:var(--muted);}
+    .flash-trans{font-size:20px;font-weight:700;color:#34d399;margin:6px 0;}
+    .flash-ex{font-size:14px;color:#cbd5e1;font-style:italic;margin-top:6px;}
+    .quiz-opt{width:100%;text-align:left;background:var(--card-inner);border:1px solid var(--border-light);color:var(--text);padding:12px 14px;border-radius:11px;font-size:14px;font-weight:500;margin-bottom:8px;cursor:pointer;transition:.15s;}
+    .quiz-opt.correct{background:var(--green-bg);border-color:var(--green);color:#6ee7b7;}
+    .quiz-opt.wrong{background:var(--red-bg);border-color:var(--red);color:#fca5a5;}
+    .table-wrap{overflow-x:auto;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th{text-align:left;color:#60a5fa;padding:8px 6px;border-bottom:1px solid var(--border-light);font-weight:700;}
+    td{padding:9px 6px;border-bottom:1px solid var(--border);vertical-align:middle;}
+    .list-item{background:var(--card-inner);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+    .chapter-card{background:var(--card-inner);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;}
+    .chapter-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;}
+    .chapter-num{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+    .chapter-title{font-size:16px;font-weight:800;color:#fff;margin:2px 0 0;}
+    .rule-formula{background:#090f1d;border:1px solid var(--border-light);border-radius:9px;padding:8px 11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#93c5fd;margin:8px 0;word-break:break-word;}
+    .rule-mistake{background:rgba(239,68,68,.08);border-left:3px solid #ef4444;border-radius:6px;padding:7px 10px;font-size:12.5px;color:#fecaca;margin:8px 0;}
+    .rule-ex{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.035);border-radius:8px;padding:7px 10px;margin-top:6px;font-size:13px;}
+    .toc-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+    .toc-chip{background:#090f1d;border:1px solid var(--border-light);color:#cbd5e1;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;text-decoration:none;}
+    .warn-box{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.45);border-radius:12px;padding:12px;font-size:13px;color:#fde68a;margin-bottom:12px;}
+    .timer-big{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;color:#60a5fa;}
+    .pill-counter{background:var(--card-inner);border:1px solid var(--border-light);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#cbd5e1;}
+    .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;}
+    .metric-box{background:var(--card-inner);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;}
+    .metric-val{font-size:18px;font-weight:800;color:#60a5fa;}
+    .metric-lbl{font-size:11px;color:var(--muted);}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--primary);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 10px 25px rgba(0,0,0,.5);display:none;}
   </style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="brand">
-      <h1>ApexEnglish v3 • A2 → C2 &amp; IELTS</h1>
-      <p>150+ слов (импорт тысяч CSV), 102 глагола, фразовые, сленг, IELTS</p>
-    </div>
-    <div class="stats-bar">
-      <div class="stat-pill">🔥 <strong id="streakCount">1</strong> дн.</div>
-      <div class="stat-pill">⭐ <strong id="xpCount">0</strong> XP</div>
-      <div class="stat-pill">📈 <strong id="overallPct">0%</strong></div>
-    </div>
-  </header>
-
-  <div class="level-bar" id="levelBar">
-    <span class="level-bar-label">Уровень:</span>
-    <button class="lvl-btn active" data-lvl="ALL">Все</button>
-    <button class="lvl-btn" data-lvl="A2">A2</button>
+  <h1 class="header-title">ApexEnglish v3 • A2 → C2 & IELTS</h1>
+  <p class="header-sub">Учебник грамматики, IELTS Speaking (микрофон), словарь SRS, 102 глагола</p>
+  <div class="stats-row">
+    <div class="stat-pill">🔥 <span id="statStreak">1</span> дн.</div>
+    <div class="stat-pill">⭐ <span id="statXP">0</span> XP</div>
+    <div class="stat-pill">📈 <span id="statPct">0</span>%</div>
+  </div>
+  <div class="level-bar">
+    <span class="level-label">Уровень:</span>
+    <button class="lvl-btn" data-lvl="ALL">Все</button>
+    <button class="lvl-btn active" data-lvl="A2">A2</button>
     <button class="lvl-btn" data-lvl="B1">B1</button>
     <button class="lvl-btn" data-lvl="B2">B2</button>
     <button class="lvl-btn" data-lvl="C1">C1</button>
     <button class="lvl-btn" data-lvl="C2">C2</button>
-    <span class="lvl-hint" id="lvlIeltsHint">IELTS 3.5 → 9.0</span>
+    <span class="ielts-badge" id="ieltsBadge">≈ IELTS 3.5–4.0</span>
   </div>
-
-  <nav class="tabs" id="navTabs">
-    <button class="tab-btn active" data-tab="roadmap">🗺️ План</button>
+  <div class="tabs" id="tabsBar">
+    <button class="tab-btn active" data-tab="plan">🗺️ План</button>
     <button class="tab-btn" data-tab="vocab">🧠 Словарь</button>
-    <button class="tab-btn" data-tab="verbs">🔁 Глаголы (102)</button>
-    <button class="tab-btn" data-tab="phrasal">🔗 Фразовые (45)</button>
-    <button class="tab-btn" data-tab="slang">😎 Сленг (28)</button>
-    <button class="tab-btn" data-tab="grammar">⚙️ Грамматика</button>
+    <button class="tab-btn" data-tab="verbs">💬 Глаголы (102)</button>
+    <button class="tab-btn" data-tab="phrasal">🔗 Фразовые</button>
+    <button class="tab-btn" data-tab="slang">😎 Сленг</button>
+    <button class="tab-btn" data-tab="grammar">📖 Учебник</button>
     <button class="tab-btn" data-tab="writing">✍️ Writing</button>
-    <button class="tab-btn" data-tab="speaking">🎙️ Speaking</button>
+    <button class="tab-btn" data-tab="speaking">🗣️ Speaking</button>
     <button class="tab-btn" data-tab="reading">📖 Reading</button>
-  </nav>
-
-  <!-- 1. ROADMAP -->
-  <section class="panel active" id="panel-roadmap">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Маршрут A2 → C2 + IELTS</h2>
-        <p class="muted">Переключай уровень сверху — под него подстраиваются слова, фразовые, грамматика, Writing, Speaking и Reading.</p>
-        <div class="progress-wrap"><div class="progress-bar" id="roadmapBar"></div></div>
-        <div class="small" id="roadmapLabel">0 из 0 этапов выполнено</div>
-      </div>
-      <div class="card">
-        <h2>Быстрый старт на сегодня</h2>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="switchTab('vocab')">Карточки SRS</button>
-          <button class="btn" onclick="switchTab('verbs')">Тренажёр глаголов</button>
-          <button class="btn" onclick="switchTab('phrasal')">Фразовые</button>
-          <button class="btn" onclick="switchTab('slang')">Сленг</button>
-        </div>
-        <p class="small" style="margin-top:8px;">Всего слов в словаре сейчас: <b id="homeTotalWords">0</b> (встроенные + твои / импортированные).</p>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Этапы роста</h3>
-      <div id="roadmapList"></div>
-      <div class="btn-row"><button class="btn btn-danger" onclick="resetProgress()">Сбросить прогресс</button></div>
-    </div>
-  </section>
-
-  <!-- 2. VOCABULARY + BULK IMPORT -->
-  <section class="panel" id="panel-vocab">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
-        <div>
-          <h2>Словарь SRS (<span id="vocabLvlTitle">A2–C2</span>)</h2>
-          <p class="muted">Нажми на карточку, чтобы увидеть перевод и пример.</p>
-        </div>
-        <div class="stat-pill">К повтору: <strong id="dueCount">0</strong> / <span id="totalWordsCount">0</span></div>
-      </div>
-      <div style="margin-top:12px;" class="flashcard" id="flashcard" onclick="flipCard()">
-        <span class="badge" id="fcLevel">A2</span>
-        <div class="fc-word" id="fcWord">Загрузка...</div>
-        <div id="fcBack" style="display:none;">
-          <div class="fc-translation" id="fcTranslation"></div>
-          <div class="fc-example" id="fcExample"></div>
-        </div>
-        <p class="small" id="fcHint" style="margin-top:12px;">Нажми, чтобы перевернуть</p>
-      </div>
-      <div class="btn-row" style="justify-content:center;">
-        <button class="btn" onclick="speakWord()">🔊 Слово</button>
-        <button class="btn" onclick="speakExample()">🔈 Пример</button>
-      </div>
-      <div class="btn-row" style="justify-content:center;">
-        <button class="btn btn-danger" onclick="rateCard(1)">Снова</button>
-        <button class="btn btn-warning" onclick="rateCard(2)">Сложно</button>
-        <button class="btn btn-success" onclick="rateCard(3)">Знаю</button>
-        <button class="btn btn-primary" onclick="rateCard(4)">Идеально</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3>Добавить 1 слово</h3>
-        <div class="grid-3">
-          <div><label class="small">Слово (EN)</label><input type="text" id="newWord" placeholder="reliable" /></div>
-          <div><label class="small">Перевод (RU)</label><input type="text" id="newTrans" placeholder="надёжный" /></div>
-          <div><label class="small">Уровень</label>
-            <select id="newLevel"><option>A2</option><option>B1</option><option selected>B2</option><option>C1</option><option>C2</option></select>
-          </div>
-        </div>
-        <label class="small" style="display:block; margin-top:6px;">Пример (EN)</label>
-        <input type="text" id="newEx" placeholder="The metro is fast and reliable." />
-        <div class="btn-row"><button class="btn btn-primary" onclick="addCustomWord()">Добавить</button></div>
-      </div>
-
-      <div class="card">
-        <h3>📦 Массовый импорт (тысячи слов!)</h3>
-        <p class="small">Загрузи <code>.csv</code> / <code>.txt</code> или вставь строки формата:<br><code>word | перевод | пример | уровень</code> (разделители: <code>|</code>, <code>;</code>, <code>Tab</code> или <code>,</code>).</p>
-        <input type="file" id="bulkFile" accept=".txt,.csv,.tsv" onchange="importFromFile(this)" />
-        <textarea id="bulkText" style="min-height:95px;" placeholder="apple | яблоко | I eat an apple daily. | A2&#10;resilient | устойчивый | Kids are resilient. | C1"></textarea>
-        <div class="btn-row">
-          <button class="btn btn-success" onclick="importFromTextarea()">Импортировать строки</button>
-          <button class="btn btn-danger" onclick="clearImportedWords()">Удалить импортированные</button>
-        </div>
-        <p class="small" id="importStatus" style="margin-top:6px;"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. IRREGULAR VERBS -->
-  <section class="panel" id="panel-verbs">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div>
-          <h2>Тренажёр неправильных глаголов (V1–V2–V3)</h2>
-          <p class="muted">Впиши вторую и третью форму (если есть 2 варианта, подойдёт любой).</p>
-        </div>
-        <div class="stat-pill">Счёт: <strong id="verbScore">0</strong> / <span id="verbTotal">0</span></div>
-      </div>
-      <div class="item-box" style="margin-top:10px;">
-        <div style="font-size:1.35rem; font-weight:800;" id="vqV1">begin</div>
-        <div class="muted" id="vqTrans">начинать</div>
-        <div class="grid-2" style="margin-top:8px;">
-          <div><label class="small">V2 (Past Simple)</label><input type="text" id="vqIn2" placeholder="например: began" autocomplete="off" autocapitalize="none" /></div>
-          <div><label class="small">V3 (Past Participle)</label><input type="text" id="vqIn3" placeholder="например: begun" autocomplete="off" autocapitalize="none" /></div>
-        </div>
-        <div id="vqResult"></div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="checkVerbQuiz()">Проверить</button>
-          <button class="btn" onclick="nextVerbQuiz()">Другой глагол →</button>
-          <button class="btn" onclick="speakVerbQuiz()">🔊 Озвучить 3 формы</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Все 102 неправильных глагола</h3>
-      <input type="text" id="verbSearch" placeholder="Поиск по глаголу или переводу..." oninput="renderVerbsTable()" />
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th><th></th></tr></thead>
-          <tbody id="verbsTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. PHRASAL VERBS & COLLOCATIONS -->
-  <section class="panel" id="panel-phrasal">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div>
-          <h2>Фразовые глаголы и устойчивые словосочетания</h2>
-          <p class="muted">Мини-викторина + полный список по уровню (<span id="phrasalLvlTitle">A2–C2</span>).</p>
-        </div>
-        <div class="stat-pill">Верно: <strong id="phScore">0</strong> / <span id="phTotal">0</span></div>
-      </div>
-      <div class="item-box" style="margin-top:10px;">
-        <span class="badge" id="phQLvl">B1</span>
-        <div style="font-size:1.05rem; font-weight:700; margin:6px 0 10px;" id="phQText"></div>
-        <div id="phQOpts"></div>
-        <div id="phQExp"></div>
-        <div class="btn-row"><button class="btn btn-primary" onclick="nextPhrasalQuiz()">Следующий →</button></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Справочник фразовых словосочетаний</h3>
-      <input type="text" id="phrasalSearch" placeholder="Поиск..." oninput="renderPhrasalList()" />
-      <div id="phrasalList" style="margin-top:10px;"></div>
-    </div>
-  </section>
-
-  <!-- 5. SLANG -->
-  <section class="panel" id="panel-slang">
-    <div class="card">
-      <h2>Живой сленг и разговорные выражения (UK &amp; US)</h2>
-      <div class="warn-box">⚠️ <b>Важно для IELTS:</b> сленг отлично помогает понимать фильмы, YouTube и носителей (Listening), но <b>не используй</b> грубый или слишком разговорный сленг в академическом <b>IELTS Writing</b>!</div>
-      <input type="text" id="slangSearch" placeholder="Поиск по сленгу или значению..." oninput="renderSlangList()" />
-      <div id="slangList" style="margin-top:10px;"></div>
-    </div>
-  </section>
-
-  <!-- 6. GRAMMAR -->
-  <section class="panel" id="panel-grammar">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div><h2>Грамматика (<span id="grammarLvlTitle">A2–C2</span>)</h2></div>
-        <div class="stat-pill">Верно: <strong id="quizScore">0</strong> / <span id="quizAnswered">0</span></div>
-      </div>
-      <div style="margin-top:12px;">
-        <span class="badge" id="qLevelBadge">A2</span>
-        <span class="badge badge-ielts" id="qTopic">Topic</span>
-        <span class="small" id="qProgress"></span>
-        <h3 style="color:var(--text); font-size:1.08rem; margin:10px 0 12px;" id="qText"></h3>
-        <div id="qOptions"></div>
-        <div id="qExplanation"></div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="nextQuestion()">Следующий →</button>
-          <button class="btn" onclick="resetQuiz()">Сбросить счёт</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. WRITING -->
-  <section class="panel" id="panel-writing">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Writing Lab (<span id="writingLvlTitle">A2–C2</span>)</h2>
-        <select id="writingSelect" onchange="loadWritingPrompt()"></select>
-        <div class="reading-passage" id="writingPromptBox" style="margin-top:10px;"></div>
-        <div class="btn-row" style="justify-content:space-between;">
-          <div class="timer-display" id="writingTimer">40:00</div>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn btn-primary" onclick="toggleWritingTimer()" id="writingTimerBtn">Старт</button>
-            <button class="btn" onclick="resetWritingTimer()">Сброс</button>
-          </div>
-        </div>
-      </div>
-      <div class="card"><h3>Чеклист</h3><div id="writingChecklist"></div></div>
-    </div>
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h3>Твой текст</h3>
-        <div class="stat-pill">Слов: <strong id="wordCount">0</strong> <span id="wordGoal">/ 250 min</span></div>
-      </div>
-      <textarea id="essayInput" placeholder="Start writing here..." oninput="updateWordCount()"></textarea>
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="saveEssay()">💾 Сохранить</button>
-        <button class="btn btn-success" onclick="copyForAI()">📋 Для проверки ИИ</button>
-        <button class="btn" onclick="document.getElementById('essayInput').value=''; updateWordCount();">Очистить</button>
-      </div>
-      <div id="savedEssaysList" style="margin-top:12px;"></div>
-    </div>
-  </section>
-
-  <!-- 8. SPEAKING -->
-  <section class="panel" id="panel-speaking">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Speaking (<span id="speakingLvlTitle">A2–C2</span>)</h2>
-        <div class="btn-row" style="margin-bottom:10px;">
-          <button class="btn btn-primary" onclick="generateSpeaking(1)">Part 1</button>
-          <button class="btn btn-primary" onclick="generateSpeaking(2)">Part 2</button>
-          <button class="btn btn-primary" onclick="generateSpeaking(3)">Part 3</button>
-        </div>
-        <div class="reading-passage" id="speakingPromptBox">Нажми кнопку выше.</div>
-        <div class="btn-row" style="justify-content:space-between;">
-          <div><div class="small" id="speakingPhase">Таймер</div><div class="timer-display" id="speakingTimer">02:00</div></div>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn" onclick="speakText(currentSpeakingText)">🔊 Озвучить</button>
-            <button class="btn btn-success" onclick="startSpeakingCue()">▶ 1+2 мин</button>
-            <button class="btn" onclick="stopSpeakingTimer()">Стоп</button>
-          </div>
-        </div>
-      </div>
-      <div class="card"><h3>Фразы (<span id="phrasesLvlTitle">A2–C2</span>)</h3><div id="speakingPhrasesBox"></div></div>
-    </div>
-  </section>
-
-  <!-- 9. READING -->
-  <section class="panel" id="panel-reading">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2>Reading (A2 → C2)</h2>
-        <select id="readingSelect" onchange="renderReading()" style="width:auto; min-width:190px; margin-top:0;"></select>
-      </div>
-      <div class="reading-passage" id="readingPassageBox" style="margin-top:10px;"></div>
-      <div id="readingQuestions"></div>
-    </div>
-  </section>
+  </div>
+  <div id="tabContent"></div>
 </div>
-
-<div class="toast" id="toast">Готово!</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY_V3 = "apex_english_v3";
-const OLD_KEYS = ["apex_english_a2_c2_v2", "apex_english_c2_ielts_v1"];
-const LEVEL_IELTS = { ALL:"IELTS 3.5 → 9.0", A2:"≈ IELTS 3.5–4.0", B1:"≈ IELTS 4.5–5.0", B2:"≈ IELTS 5.5–6.5", C1:"≈ IELTS 7.0–8.0", C2:"≈ IELTS 8.5–9.0" };
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=780;g.gain.setValueAtTime(.15,c.currentTime);o.start();o.stop(c.currentTime+.25);}catch(e){}}
 
-const ROADMAP = [
-  ["r1","A2","База: Simple/Continuous, Past Simple, degrees of comparison, much/many"],
-  ["r2","A2","Неправильные глаголы (102) + 1000–1500 частых слов"],
-  ["r3","B1","Present Perfect, Passive, First Conditional, used to, герундий"],
-  ["r4","B1","Фразовые глаголы B1 + связное письмо 120–150 слов (IELTS 4.5–5.0)"],
-  ["r5","B2","Second/Third Conditional, Reported Speech, Relative Clauses, модальные"],
-  ["r6","B2","Структура IELTS Task 1 & 2 (5.5–6.5) + разговорный сленг для Listening"],
-  ["r7","C1","Академическая лексика (AWL), Inversion, Cleft & Participle Clauses"],
-  ["r8","C1","IELTS Reading/Listening 32+/40, эссе 250+ слов, беглый Speaking (7.0–8.0)"],
-  ["r9","C2","Mixed Conditionals, Subjunctive, идиомы, нюансы регистра"],
-  ["r10","C2","Точная речь уровня носителя + IELTS 8.5–9.0"]
+const IELTS_MAP={ALL:"IELTS 3.5–9.0",A2:"≈ IELTS 3.5–4.0",B1:"≈ IELTS 4.5–5.0",B2:"≈ IELTS 5.5–6.5",C1:"≈ IELTS 7.0–8.0",C2:"≈ IELTS 8.5–9.0"};
+const MILESTONES=[
+  {id:1,lvl:"A2",text:"База: Simple/Continuous, Past Simple, degrees of comparison, much/many"},
+  {id:2,lvl:"A2",text:"Неправильные глаголы (102) + 1000–1500 частых слов"},
+  {id:3,lvl:"B1",text:"Present Perfect, Passive, First Conditional, used to, герундий"},
+  {id:4,lvl:"B1",text:"Фразовые глаголы B1 + связное письмо 120–150 слов (IELTS 4.5–5.0)"},
+  {id:5,lvl:"B2",text:"Second/Third Conditional, Reported Speech, Relative Clauses, модальные"},
+  {id:6,lvl:"B2",text:"Структура IELTS Task 1 & 2 (5.5–6.5) + разговорный сленг для Listening"},
+  {id:7,lvl:"C1",text:"Академическая лексика (AWL), Inversion, Cleft & Participle Clauses"},
+  {id:8,lvl:"C1",text:"IELTS Reading/Listening 32+/40, эссе 250+ слов, беглый Speaking (7.0–8.0)"},
+  {id:9,lvl:"C2",text:"Mixed Conditionals, Subjunctive, идиоматика и нюансы стиля"},
+  {id:10,lvl:"C2",text:"IELTS 8.5–9.0: свободная аргументация, лексическая точность без пауз"}
 ];
 
-// 150 compact core words: [level, word, translation, example] — 30 per level
-const CORE_WORDS_RAW = [
-  // A2 (30)
-  ["A2","borrow","одолжить (взять)","Can I borrow your pen?"],
-  ["A2","improve","улучшать","I read daily to improve my English."],
-  ["A2","convenient","удобный","The metro here is very convenient."],
-  ["A2","crowded","переполненный","The bus is crowded every morning."],
-  ["A2","advice","совет","She gave me good advice."],
-  ["A2","journey","поездка","The train journey took three hours."],
-  ["A2","habit","привычка","Reading before bed is a good habit."],
-  ["A2","spend","тратить (время/деньги)","We spend weekends together."],
-  ["A2","prefer","предпочитать","I prefer tea to coffee."],
-  ["A2","weather","погода","The weather is warm today."],
-  ["A2","explain","объяснять","Could you explain this word?"],
-  ["A2","prepare","готовить(ся)","I need to prepare for the test."],
-  ["A2","neighbour","сосед","Our neighbour is very friendly."],
-  ["A2","decide","решать","We decided to stay at home."],
-  ["A2","invite","приглашать","They invited me to dinner."],
-  ["A2","arrive","прибывать","The flight arrives at six."],
-  ["A2","hungry","голодный","I am hungry after work."],
-  ["A2","quiet","тихий","The library is always quiet."],
-  ["A2","expensive","дорогой","London hotels are expensive."],
-  ["A2","cheap","дешёвый","This cafe is good and cheap."],
-  ["A2","remember","помнить","I always remember her birthday."],
-  ["A2","forget","забывать","Don't forget your keys."],
-  ["A2","luggage","багаж","My luggage is quite heavy."],
-  ["A2","receipt","чек","Can I have a receipt, please?"],
-  ["A2","foreign","иностранный","He speaks two foreign languages."],
-  ["A2","popular","популярный","Football is popular everywhere."],
-  ["A2","healthy","здоровый, полезный","Fruit is a healthy snack."],
-  ["A2","mistake","ошибка","Everyone makes mistakes."],
-  ["A2","schedule","расписание","Check the train schedule online."],
-  ["A2","useful","полезный","This app is really useful."],
-
-  // B1 (30)
-  ["B1","achieve","достигать","You can achieve your goal."],
-  ["B1","environment","окружающая среда","We must protect the environment."],
-  ["B1","advantage","преимущество","Flexibility is a key advantage."],
-  ["B1","manage","справляться","He managed to pass the exam."],
-  ["B1","experience","опыт","Travel gives valuable experience."],
-  ["B1","reduce","сокращать","We need to reduce waste."],
-  ["B1","opportunity","возможность","It's a great opportunity to learn."],
-  ["B1","recommend","рекомендовать","I recommend this podcast."],
-  ["B1","affect","влиять на","Stress can affect your sleep."],
-  ["B1","depend on","зависеть от","Success depends on practice."],
-  ["B1","require","требовать","The job requires good English."],
-  ["B1","avoid","избегать","Try to avoid sugary drinks."],
-  ["B1","provide","предоставлять","Schools provide free books."],
-  ["B1","increase","увеличивать(ся)","Prices continue to increase."],
-  ["B1","develop","развивать","Reading helps develop fluency."],
-  ["B1","support","поддерживать","My family supports my plan."],
-  ["B1","describe","описывать","Describe your favourite city."],
-  ["B1","compare","сравнивать","Compare the two charts."],
-  ["B1","accept","принимать","She accepted the job offer."],
-  ["B1","refuse","отказываться","He refused to give up."],
-  ["B1","suitable","подходящий","This book is suitable for B1."],
-  ["B1","confident","уверенный","Practice makes you confident."],
-  ["B1","average","средний","The average salary went up."],
-  ["B1","quality","качество","Quality matters more than speed."],
-  ["B1","solution","решение","We found a simple solution."],
-  ["B1","reason","причина","What is the main reason?"],
-  ["B1","benefit","выгода, польза","Exercise has many benefits."],
-  ["B1","career","карьера","She built a strong career."],
-  ["B1","society","общество","Education shapes society."],
-  ["B1","pollute","загрязнять","Factories pollute the river."],
-
-  // B2 (30)
-  ["B2","significant","значительный","A significant change occurred."],
-  ["B2","consequence","последствие","Consider every consequence."],
-  ["B2","maintain","поддерживать","Maintain a steady pace."],
-  ["B2","approach","подход","We need a new approach."],
-  ["B2","efficient","эффективный","Solar panels are efficient."],
-  ["B2","persuade","убеждать","Facts persuade readers best."],
-  ["B2","reliable","надёжный","Use only reliable sources."],
-  ["B2","cope with","справляться с","Learn to cope with pressure."],
-  ["B2","trend","тенденция","This trend is rising fast."],
-  ["B2","impact","воздействие","Tech has a huge impact."],
-  ["B2","consume","потреблять","Cars consume lots of fuel."],
-  ["B2","investigate","исследовать","Scientists investigate the cause."],
-  ["B2","assume","предполагать","Don't assume he agrees."],
-  ["B2","contribute","способствовать, вносить вклад","Everyone contributed ideas."],
-  ["B2","encourage","поощрять","Teachers encourage curiosity."],
-  ["B2","establish","учреждать, устанавливать","They established a new lab."],
-  ["B2","decline","снижаться","Sales declined last quarter."],
-  ["B2","demand","спрос","Demand for IT staff grew."],
-  ["B2","estimate","оценивать","Experts estimate the cost."],
-  ["B2","essential","крайне важный","Sleep is essential for memory."],
-  ["B2","flexible","гибкий","Hybrid work is very flexible."],
-  ["B2","globalisation","глобализация","Globalisation links markets."],
-  ["B2","inequality","неравенство","Taxes reduce inequality."],
-  ["B2","innovation","инновация","Innovation drives growth."],
-  ["B2","justify","оправдывать, обосновывать","How can you justify that cost?"],
-  ["B2","predict","предсказывать","It's hard to predict weather."],
-  ["B2","prioritise","расставлять приоритеты","Prioritise weak skills first."],
-  ["B2","sustainable","устойчивый, экологичный","We need sustainable energy."],
-  ["B2","temporary","временный","It's only a temporary fix."],
-  ["B2","widespread","широко распространённый","Remote work is widespread."],
-
-  // C1 (30)
-  ["C1","ubiquitous","вездесущий","Smartphones are ubiquitous."],
-  ["C1","mitigate","смягчать ущерб","Parks mitigate urban heat."],
-  ["C1","burgeoning","бурно растущий","A burgeoning tech sector."],
-  ["C1","unprecedented","беспрецедентный","Unprecedented demand emerged."],
-  ["C1","detrimental","пагубный","Poor sleep is detrimental."],
-  ["C1","pivotal","ключевой","She played a pivotal role."],
-  ["C1","scrutinize","пристально изучать","Auditors scrutinize accounts."],
-  ["C1","alleviate","облегчать (проблему)","Transit alleviates traffic."],
-  ["C1","viable","жизнеспособный","A viable business model."],
-  ["C1","double-edged sword","палка о двух концах","AI is a double-edged sword."],
-  ["C1","advocate","выступать за","Many advocate higher taxes."],
-  ["C1","ambiguous","неоднозначный","The rule is too ambiguous."],
-  ["C1","compelling","убедительный","A compelling piece of evidence."],
-  ["C1","constrain","ограничивать","Budgets constrain research."],
-  ["C1","controversial","спорный","It's a controversial policy."],
-  ["C1","deteriorate","ухудшаться","Air quality deteriorated."],
-  ["C1","diminish","уменьшать(ся)","Trust began to diminish."],
-  ["C1","feasible","осуществимый","Is the plan feasible?"],
-  ["C1","fluctuate","колебаться","Oil prices fluctuate wildly."],
-  ["C1","incentive","стимул","Grants give a strong incentive."],
-  ["C1","inevitable","неизбежный","Change is inevitable."],
-  ["C1","inherent","присущий","Risk is inherent in investing."],
-  ["C1","neglect","пренебрегать","Don't neglect speaking."],
-  ["C1","predominant","преобладающий","English is predominant online."],
-  ["C1","prevalent","распространённый","Burnout is prevalent today."],
-  ["C1","profound","глубокий","A profound social impact."],
-  ["C1","resilient","устойчивый, выносливый","Cities must be resilient."],
-  ["C1","substantial","значительный","Substantial progress was made."],
-  ["C1","tackle","решать (сложную задачу)","Governments tackle inflation."],
-  ["C1","undermine","подрывать","Rumours undermine trust."],
-
-  // C2 (30)
-  ["C2","exacerbate","усугублять","Shortages exacerbate inflation."],
-  ["C2","ameliorate","улучшать (плохую ситуацию)","Aid ameliorates poverty."],
-  ["C2","ephemeral","мимолётный","Online fame is ephemeral."],
-  ["C2","corroborate","подтверждать фактами","Data corroborated the claim."],
-  ["C2","ramification","сложное последствие","Weigh every ramification."],
-  ["C2","salient","наиболее существенный","Highlight salient findings."],
-  ["C2","paradigm shift","смена парадигмы","A paradigm shift in medicine."],
-  ["C2","cogent","весомый, логичный","A cogent counterargument."],
-  ["C2","dichotomy","резкое деление","A false dichotomy."],
-  ["C2","equivocal","уклончивый, двусмысленный","An equivocal reply."],
-  ["C2","anomalous","аномальный","An anomalous spike in prices."],
-  ["C2","belligerent","воинственный","A belligerent tone."],
-  ["C2","capricious","непредсказуемый, капризный","A capricious market."],
-  ["C2","complacent","самодовольный","Don't grow complacent."],
-  ["C2","conundrum","головоломка, дилемма","A policy conundrum."],
-  ["C2","dearth","острая нехватка","A dearth of skilled nurses."],
-  ["C2","eloquent","красноречивый","An eloquent speech."],
-  ["C2","esoteric","узкоспециальный","Esoteric legal jargon."],
-  ["C2","expedite","ускорять","Digital forms expedite visas."],
-  ["C2","fastidious","скрупулёзный","Fastidious attention to detail."],
-  ["C2","inadvertent","непреднамеренный","An inadvertent side effect."],
-  ["C2","laconic","лаконичный","A laconic answer."],
-  ["C2","lucid","ясный, прозрачный","A lucid explanation."],
-  ["C2","obsolete","устаревший","Fax machines are obsolete."],
-  ["C2","ostensible","мнимый, заявленный","The ostensible goal failed."],
-  ["C2","panacea","панацея","Tech is no panacea."],
-  ["C2","pragmatic","прагматичный","A pragmatic compromise."],
-  ["C2","proliferate","стремительно множиться","Apps continue to proliferate."],
-  ["C2","quintessential","классический образец","A quintessential London pub."],
-  ["C2","tenuous","хлипкий, слабый (о связи)","A tenuous link between them."]
+const DEFAULT_WORDS=[
+  {word:"cheap",trans:"дешёвый",ex:"This café is very cheap and cozy.",lvl:"A2"},
+  {word:"prepare",trans:"готовить(ся)",ex:"I need to prepare for my exam.",lvl:"A2"},
+  {word:"journey",trans:"путешествие, поездка",ex:"Our journey by train took three hours.",lvl:"A2"},
+  {word:"receipt",trans:"чек, квитанция",ex:"Always keep your receipt after shopping.",lvl:"A2"},
+  {word:"borrow",trans:"одолжить",ex:"Can I borrow your pen for a second?",lvl:"A2"},
+  {word:"crowded",trans:"переполненный",ex:"The subway is always crowded at 8 a.m.",lvl:"A2"},
+  {word:"schedule",trans:"расписание",ex:"Let me check my schedule for tomorrow.",lvl:"A2"},
+  {word:"repair",trans:"ремонтировать",ex:"He will repair his bike this weekend.",lvl:"A2"},
+  {word:"achieve",trans:"достигать",ex:"You can achieve anything with daily practice.",lvl:"B1"},
+  {word:"environment",trans:"окружающая среда",ex:"Recycling helps protect the environment.",lvl:"B1"},
+  {word:"convenient",trans:"удобный",ex:"Living near the metro is super convenient.",lvl:"B1"},
+  {word:"encourage",trans:"поощрять",ex:"Teachers should encourage students to ask questions.",lvl:"B1"},
+  {word:"avoid",trans:"избегать",ex:"Try to avoid repeating the same words.",lvl:"B1"},
+  {word:"experience",trans:"опыт; испытывать",ex:"Working abroad was an unforgettable experience.",lvl:"B1"},
+  {word:"reliable",trans:"надёжный",ex:"The metro is fast and reliable.",lvl:"B2"},
+  {word:"significant",trans:"значительный",ex:"There was a significant rise in remote work.",lvl:"B2"},
+  {word:"consequence",trans:"последствие",ex:"Every decision has a consequence.",lvl:"B2"},
+  {word:"essential",trans:"необходимый",ex:"Sleep is essential for memory consolidation.",lvl:"B2"},
+  {word:"maintain",trans:"поддерживать",ex:"It is vital to maintain a healthy work-life balance.",lvl:"B2"},
+  {word:"drawback",trans:"недостаток, минус",ex:"The main drawback of the city is traffic.",lvl:"B2"},
+  {word:"ubiquitous",trans:"вездесущий",ex:"Smartphones have become ubiquitous in modern life.",lvl:"C1"},
+  {word:"mitigate",trans:"смягчать (риск/вред)",ex:"Governments must mitigate the effects of climate change.",lvl:"C1"},
+  {word:"discrepancy",trans:"расхождение",ex:"There is a discrepancy between the two reports.",lvl:"C1"},
+  {word:"ambiguous",trans:"двусмысленный",ex:"The policy wording remained deliberately ambiguous.",lvl:"C1"},
+  {word:"resilient",trans:"устойчивый",ex:"Kids are surprisingly resilient.",lvl:"C1"},
+  {word:"viable",trans:"осуществимый",ex:"Solar power is now a viable alternative to coal.",lvl:"C1"},
+  {word:"ephemeral",trans:"мимолётный",ex:"Fame in the digital age is often ephemeral.",lvl:"C2"},
+  {word:"exacerbate",trans:"усугублять",ex:"Rising housing costs exacerbate social inequality.",lvl:"C2"},
+  {word:"unprecedented",trans:"беспрецедентный",ex:"AI is evolving at an unprecedented pace.",lvl:"C2"},
+  {word:"nuance",trans:"нюанс, тонкий оттенок",ex:"She grasped every cultural nuance in the film.",lvl:"C2"}
 ];
 
-// 102 Irregular Verbs: [v1, v2, v3, ru]
-const IRREGULAR_VERBS = [
+const IRREGULAR_VERBS=[
   ["be","was/were","been","быть"],["beat","beat","beaten","бить"],["become","became","become","становиться"],
-  ["begin","began","begun","начинать"],["bend","bent","bent","гнуть"],["bite","bit","bitten","кусать"],
-  ["blow","blew","blown","дуть"],["break","broke","broken","ломать"],["bring","brought","brought","приносить"],
-  ["build","built","built","строить"],["burn","burnt/burned","burnt/burned","гореть, жечь"],["buy","bought","bought","покупать"],
+  ["begin","began","begun","начинать"],["bend","bent","bent","гнуть"],["bet","bet","bet","делать ставку"],
+  ["bite","bit","bitten","кусать"],["bleed","bled","bled","кровоточить"],["blow","blew","blown","дуть"],
+  ["break","broke","broken","ломать"],["bring","brought","brought","приносить"],["build","built","built","строить"],
+  ["burn","burnt/burned","burnt/burned","гореть, жечь"],["burst","burst","burst","лопаться"],["buy","bought","bought","покупать"],
   ["catch","caught","caught","ловить"],["choose","chose","chosen","выбирать"],["come","came","come","приходить"],
-  ["cost","cost","cost","стоить"],["cut","cut","cut","резать"],["deal","dealt","dealt","иметь дело"],
-  ["dig","dug","dug","копать"],["do","did","done","делать"],["draw","drew","drawn","рисовать, тянуть"],
-  ["dream","dreamt/dreamed","dreamt/dreamed","мечтать, сниться"],["drink","drank","drunk","пить"],["drive","drove","driven","водить"],
-  ["eat","ate","eaten","есть"],["fall","fell","fallen","падать"],["feed","fed","fed","кормить"],
-  ["feel","felt","felt","чувствовать"],["fight","fought","fought","бороться"],["find","found","found","находить"],
-  ["fly","flew","flown","летать"],["forbid","forbade","forbidden","запрещать"],["forget","forgot","forgotten","забывать"],
-  ["forgive","forgave","forgiven","прощать"],["freeze","froze","frozen","замерзать"],["get","got","got/gotten","получать"],
-  ["give","gave","given","давать"],["go","went","gone","идти"],["grow","grew","grown","расти"],
-  ["hang","hung","hung","вешать"],["have","had","had","иметь"],["hear","heard","heard","слышать"],
-  ["hide","hid","hidden","прятать"],["hit","hit","hit","ударять"],["hold","held","held","держать"],
-  ["hurt","hurt","hurt","ранить, болеть"],["keep","kept","kept","хранить, держать"],["know","knew","known","знать"],
-  ["lay","laid","laid","класть"],["lead","led","led","вести"],["learn","learnt/learned","learnt/learned","учить"],
-  ["leave","left","left","оставлять, уходить"],["lend","lent","lent","давать взаймы"],["let","let","let","позволять"],
-  ["lie","lay","lain","лежать"],["light","lit","lit","зажигать"],["lose","lost","lost","терять"],
-  ["make","made","made","делать, создавать"],["mean","meant","meant","значить"],["meet","met","met","встречать"],
-  ["pay","paid","paid","платить"],["put","put","put","класть"],["read","read","read","читать"],
-  ["ride","rode","ridden","ехать верхом/вело"],["ring","rang","rung","звонить"],["rise","rose","risen","подниматься"],
-  ["run","ran","run","бегать"],["say","said","said","сказать"],["see","saw","seen","видеть"],
-  ["seek","sought","sought","искать"],["sell","sold","sold","продавать"],["send","sent","sent","отправлять"],
-  ["set","set","set","устанавливать"],["shake","shook","shaken","трясти"],["shine","shone","shone","сиять"],
-  ["shoot","shot","shot","стрелять"],["show","showed","shown","показывать"],["shut","shut","shut","закрывать"],
-  ["sing","sang","sung","петь"],["sink","sank","sunk","тонуть"],["sit","sat","sat","сидеть"],
-  ["sleep","slept","slept","спать"],["speak","spoke","spoken","говорить"],["spend","spent","spent","тратить"],
+  ["cost","cost","cost","стоить"],["creep","crept","crept","ползти"],["cut","cut","cut","резать"],
+  ["deal","dealt","dealt","иметь дело"],["dig","dug","dug","копать"],["do","did","done","делать"],
+  ["draw","drew","drawn","рисовать, тянуть"],["dream","dreamt/dreamed","dreamt/dreamed","мечтать"],["drink","drank","drunk","пить"],
+  ["drive","drove","driven","водить авто"],["eat","ate","eaten","есть"],["fall","fell","fallen","падать"],
+  ["feed","fed","fed","кормить"],["feel","felt","felt","чувствовать"],["fight","fought","fought","сражаться"],
+  ["find","found","found","находить"],["fly","flew","flown","летать"],["forbid","forbade","forbidden","запрещать"],
+  ["forget","forgot","forgotten","забывать"],["forgive","forgave","forgiven","прощать"],["freeze","froze","frozen","замерзать"],
+  ["get","got","got/gotten","получать"],["give","gave","given","давать"],["go","went","gone","идти"],
+  ["grow","grew","grown","расти"],["hang","hung","hung","вешать"],["have","had","had","иметь"],
+  ["hear","heard","heard","слышать"],["hide","hid","hidden","прятать"],["hit","hit","hit","ударять"],
+  ["hold","held","held","держать"],["hurt","hurt","hurt","причинять боль"],["keep","kept","kept","хранить"],
+  ["kneel","knelt","knelt","стоять на коленях"],["know","knew","known","знать"],["lay","laid","laid","класть"],
+  ["lead","led","led","вести"],["learn","learnt/learned","learnt/learned","учить"],["leave","left","left","уезжать"],
+  ["lend","lent","lent","одалживать"],["let","let","let","позволять"],["lie","lay","lain","лежать"],
+  ["light","lit","lit","зажигать"],["lose","lost","lost","терять"],["make","made","made","делать"],
+  ["mean","meant","meant","значить"],["meet","met","met","встречать"],["pay","paid","paid","платить"],
+  ["put","put","put","класть"],["read","read","read","читать"],["ride","rode","ridden","ехать верхом"],
+  ["ring","rang","rung","звонить"],["rise","rose","risen","подниматься"],["run","ran","run","бежать"],
+  ["say","said","said","сказать"],["see","saw","seen","видеть"],["seek","sought","sought","искать"],
+  ["sell","sold","sold","продавать"],["send","sent","sent","отправлять"],["set","set","set","устанавливать"],
+  ["shake","shook","shaken","трясти"],["shine","shone","shone","светить"],["shoot","shot","shot","стрелять"],
+  ["show","showed","shown","показывать"],["shut","shut","shut","закрывать"],["sing","sang","sung","петь"],
+  ["sink","sank","sunk","тонуть"],["sit","sat","sat","сидеть"],["sleep","slept","slept","спать"],
+  ["slide","slid","slid","скользить"],["speak","spoke","spoken","говорить"],["spend","spent","spent","тратить"],
   ["spread","spread","spread","распространять"],["stand","stood","stood","стоять"],["steal","stole","stolen","красть"],
-  ["stick","stuck","stuck","застревать, клеить"],["strike","struck","struck","ударять, поражать"],["swear","swore","sworn","клясться, ругаться"],
-  ["swim","swam","swum","плавать"],["take","took","taken","брать"],["teach","taught","taught","учить (кого-то)"],
-  ["tear","tore","torn","рвать"],["tell","told","told","рассказывать"],["think","thought","thought","думать"],
-  ["throw","threw","thrown","бросать"],["understand","understood","understood","понимать"],["wake","woke","woken","просыпаться"],
-  ["wear","wore","worn","носить (одежду)"],["win","won","won","побеждать"],["write","wrote","written","писать"]
+  ["stick","stuck","stuck","приклеивать"],["strike","struck","struck","ударять"],["swear","swore","sworn","клясться"],
+  ["sweep","swept","swept","подметать"],["swim","swam","swum","плавать"],["take","took","taken","брать"],
+  ["teach","taught","taught","учить кого-то"],["tear","tore","torn","рвать"],["tell","told","told","рассказывать"],
+  ["think","thought","thought","думать"],["throw","threw","thrown","бросать"],["understand","understood","understood","понимать"],
+  ["wake","woke","woken","просыпаться"],["wear","wore","worn","носить"],["win","won","won","побеждать"],
+  ["write","wrote","written","писать"]
+].slice(0,102);
+
+const PHRASALS=[
+  {p:"wake up",tr:"просыпаться",ex:"I usually wake up at 7 a.m.",lvl:"A2"},
+  {p:"look for",tr:"искать",ex:"I am looking for my phone.",lvl:"A2"},
+  {p:"pick up",tr:"забрать, подхватить",ex:"I'll pick you up at five.",lvl:"A2"},
+  {p:"sit down",tr:"садиться",ex:"Please sit down.",lvl:"A2"},
+  {p:"find out",tr:"узнать, выяснить",ex:"Let's find out the price.",lvl:"A2"},
+  {p:"go out",tr:"выходить погулять",ex:"We went out for coffee.",lvl:"A2"},
+  {p:"turn on / off",tr:"включать / выключать",ex:"Turn off the lights when you leave.",lvl:"A2"},
+  {p:"give up",tr:"сдаваться, бросать",ex:"Never give up on your goals.",lvl:"B1"},
+  {p:"put off",tr:"откладывать",ex:"Don't put off studying until tomorrow.",lvl:"B1"},
+  {p:"look forward to",tr:"с нетерпением ждать",ex:"I'm looking forward to the trip.",lvl:"B1"},
+  {p:"run out of",tr:"закончиться (о запасах)",ex:"We ran out of milk this morning.",lvl:"B1"},
+  {p:"carry on",tr:"продолжать",ex:"Sorry to interrupt, please carry on.",lvl:"B1"},
+  {p:"come across",tr:"случайно наткнуться",ex:"I came across an interesting article.",lvl:"B2"},
+  {p:"figure out",tr:"разобраться, понять",ex:"We need to figure out how this works.",lvl:"B2"},
+  {p:"bring up",tr:"поднимать тему; воспитывать",ex:"She brought up an important issue.",lvl:"B2"},
+  {p:"get along with",tr:"ладить с кем-то",ex:"I get along well with my colleagues.",lvl:"B2"},
+  {p:"account for",tr:"объяснять; составлять долю",ex:"Exports account for 40% of revenue.",lvl:"C1"},
+  {p:"stem from",tr:"происходить из, вытекать",ex:"Many conflicts stem from poor communication.",lvl:"C1"},
+  {p:"boil down to",tr:"сводиться к",ex:"It all boils down to consistent effort.",lvl:"C1"},
+  {p:"phase out",tr:"выводить из оборота",ex:"Cities plan to phase out diesel buses.",lvl:"C1"},
+  {p:"do away with",tr:"упразднить, покончить с",ex:"They decided to do away with paper forms.",lvl:"C2"},
+  {p:"play a role in",tr:"играть роль в",ex:"Sleep plays a key role in learning.",lvl:"C2"}
 ];
 
-// 45 Phrasal Verbs & Collocations: [level, phrase, ru, example]
-const PHRASAL_DATA = [
-  ["A2","wake up","просыпаться","I wake up at 7 a.m."],
-  ["A2","get up","вставать с постели","Time to get up!"],
-  ["A2","turn on / off","включать / выключать","Turn off the lights."],
-  ["A2","look for","искать","I am looking for my phone."],
-  ["A2","pick up","забрать, подхватить","I'll pick you up at five."],
-  ["A2","sit down","садиться","Please sit down."],
-  ["A2","find out","узнать, выяснить","Let's find out the price."],
-  ["A2","go out","выходить погулять","We went out for coffee."],
-  ["A2","make a mistake","сделать ошибку","It's okay to make a mistake."],
-  ["B1","give up","сдаваться, бросать","Never give up learning."],
-  ["B1","run out of","закончиться (о запасе)","We ran out of milk."],
-  ["B1","look forward to","с нетерпением ждать","I look forward to seeing you."],
-  ["B1","put off","откладывать","Don't put off studying."],
-  ["B1","carry on","продолжать","Carry on reading."],
-  ["B1","figure out","разобраться, понять","I figured out the rule."],
-  ["B1","get along with","ладить с","She gets along with everyone."],
-  ["B1","set up","настроить, основать","He set up a small business."],
-  ["B1","take off","взлетать / снимать одежду","The plane took off on time."],
-  ["B1","take advantage of","воспользоваться","Take advantage of free tests."],
-  ["B2","come up with","придумать (идею/решение)","They came up with a clever plan."],
-  ["B2","cut down on","сократить потребление","Cut down on sugar."],
-  ["B2","keep up with","не отставать от","It's hard to keep up with AI."],
-  ["B2","point out","указать на","The author pointed out two flaws."],
-  ["B2","turn out","оказаться","The trip turned out amazing."],
-  ["B2","deal with","иметь дело с, решать","How do you deal with stress?"],
-  ["B2","break down","сломаться / разложить по частям","Break down the essay task."],
-  ["B2","bring up","поднять тему / воспитать","She brought up a valid point."],
-  ["B2","play a role in","играть роль в","Diet plays a role in health."],
-  ["B2","take into account","учитывать","Take the cost into account."],
-  ["C1","bring about","вызывать, приводить к","New laws brought about change."],
-  ["C1","stem from","проистекать из","Many issues stem from poverty."],
-  ["C1","account for","составлять (долю) / объяснять","Gas accounts for 30% of power."],
-  ["C1","rule out","исключать (вариант)","Doctors ruled out infection."],
-  ["C1","live up to","оправдывать (ожидания)","It lived up to expectations."],
-  ["C1","phase out","постепенно отказываться от","Cities are phasing out coal."],
-  ["C1","zero in on","сфокусироваться на","Zero in on your weak areas."],
-  ["C1","exert pressure on","оказывать давление на","Consumers exert pressure on firms."],
-  ["C1","give rise to","порождать","Urban growth gives rise to traffic."],
-  ["C2","boil down to","сводиться к","It boils down to funding."],
-  ["C2","gloss over","заминать, умалчивать","Don't gloss over the risks."],
-  ["C2","do away with","упразднить, избавиться от","Do away with outdated rules."],
-  ["C2","fall short of","не дотягивать до","Results fell short of forecasts."],
-  ["C2","bear the brunt of","принять основной удар","Smalls firms bore the brunt."],
-  ["C2","pave the way for","расчищать путь для","Trials paved the way for vaccines."],
-  ["C2","strike a balance","найти баланс","Strike a balance between growth and nature."]
+const SLANG=[
+  {s:"mate",r:"UK",tr:"приятель, дружище",ex:"Cheers, mate!"},
+  {s:"dodgy",r:"UK",tr:"сомнительный, стрёмный",ex:"That website looks dodgy."},
+  {s:"skint",r:"UK",tr:"совсем на мели",ex:"I'm skint until Friday."},
+  {s:"faff",r:"UK",tr:"возиться зря",ex:"Stop faffing around!"},
+  {s:"cuppa",r:"UK",tr:"чашечка чая",ex:"Let's grab a quick cuppa."},
+  {s:"brilliant",r:"UK",tr:"супер, круто",ex:"That idea is brilliant."},
+  {s:"rubbish",r:"UK",tr:"ерунда, чушь",ex:"That argument is total rubbish."},
+  {s:"awesome",r:"US",tr:"крутой, потрясающий",ex:"Your English sounds awesome!"},
+  {s:"low-key",r:"US",tr:"немного, тихо",ex:"I'm low-key nervous about speaking."},
+  {s:"flex",r:"US",tr:"хвастаться",ex:"No need to flex your IELTS score."},
+  {s:"sorted",r:"UK",tr:"всё улажено, готово",ex:"Don't worry, it's all sorted."},
+  {s:"legit",r:"US",tr:"реально, по-настоящему",ex:"That app is legit helpful."},
+  {s:"cheeky",r:"UK",tr:"нагловатый / побаловать себя",ex:"Let's grab a cheeky takeaway."},
+  {s:"gutted",r:"UK",tr:"сильно расстроен",ex:"I was gutted when the flight was cancelled."},
+  {s:"hang out",r:"US",tr:"проводить время",ex:"Let's hang out this weekend."},
+  {s:"no-brainer",r:"US",tr:"очевидный выбор",ex:"Taking that job offer is a no-brainer."}
 ];
 
-// 28 Slang & Informal Expressions: [region, expr, ru, example]
-const SLANG_DATA = [
-  ["UK","mate","приятель, дружище","Cheers, mate!"],
-  ["UK","cheers","спасибо / будь здоров","Cheers for helping out."],
-  ["UK","knackered","вымотанный, без сил","I'm completely knackered today."],
-  ["UK","gutted","жутко расстроен","I was gutted we lost."],
-  ["UK","chuffed","очень доволен, рад","She's chuffed with her score."],
-  ["UK","fancy","хотеть, быть не против","Fancy a coffee?"],
-  ["UK","dodgy","сомнительный, стрёмный","That website looks dodgy."],
-  ["UK","skint","совсем на мели","I'm skint until Friday."],
-  ["UK","faff","возиться зря, терять время","Stop faffing around!"],
-  ["UK","cuppa","чашечка чая","Let's grab a quick cuppa."],
-  ["UK","brilliant","супер, круто","That idea is brilliant."],
-  ["UK","rubbish","ерунда, чушь","That argument is total rubbish."],
-  ["US","awesome","крутой, потрясающий","Your English sounds awesome!"],
-  ["US","bucks","доллары (баксы)","It only costs ten bucks."],
-  ["US","chill out","расслабиться, выдохнуть","Just chill out for an hour."],
-  ["US","binge-watch","смотреть сериал запоем","We binge-watched the whole season."],
-  ["US","ghost (someone)","пропасть, перестать отвечать","He ghosted me after the interview."],
-  ["US","hang out","тусоваться, проводить время","Let's hang out this weekend."],
-  ["US","hit the books","засесть за учёбу","Time to hit the books."],
-  ["US","my bad","мой косяк, виноват","Oh, my bad — wrong file!"],
-  ["US","no-brainer","очевидный выбор","Taking that job is a no-brainer."],
-  ["US","vibe","атмосфера, вайб","This cafe has a great vibe."],
-  ["US","burn out","выгореть","Don't push too hard or you'll burn out."],
-  ["US","low-key","немного, тихо, по-своему","I'm low-key nervous about speaking."],
-  ["US","flex","хвастаться","No need to flex your IELTS score."],
-  ["UK","sorted","всё улажено, готово","Don't worry, it's all sorted."],
-  ["US","legit","реально, по-настоящему","That app is legit helpful."],
-  ["UK","cheeky","нагловатый / «шальной» (побаловать себя)","Let's grab a cheeky takeaway."]
+const GRAMMAR_TEXTBOOK=[
+  {lvl:"A2",unit:"Глава 1",title:"Порядок слов (SVOMPT), To Be и There is/are",formula:"S + V + Object + Manner + Place + Time | There is (ед.ч.) / There are (мн.ч.)",desc:"В английском всегда есть подлежащее и глагол. To be в настоящем: am/is/are, в прошлом: was/were. There is/are описывает наличие чего-то в конкретном месте.",mistake:"❌ Is raining today. → ✅ It is raining today.",ex:["She speaks English fluently at work every day.","There are two cafés near my house."]},
+  {lvl:"A2",unit:"Глава 2",title:"Present Simple vs Present Continuous",formula:"Simple: V1/V-s (do/does) | Cont: am/is/are + V-ing",desc:"Present Simple — привычки, факты, расписания (always, usually, every day). Continuous — прямо сейчас или временная ситуация (now, today). Глаголы состояния (know, want, like, believe, need, understand) в Continuous не ставятся.",mistake:"❌ I am knowing him. → ✅ I know him.",ex:["She usually goes by bus, but today she is taking a taxi.","Do you understand this rule now?"]},
+  {lvl:"A2",unit:"Глава 3",title:"Past Simple (Прошедшее простое)",formula:"+ S + V2/V-ed | - S + didn't + V1 | ? Did + S + V1?",desc:"Завершённые действия в прошлом с точным временем (yesterday, last week, in 2020). После did/didn't глагол возвращается в V1. Для be — was/were без did.",mistake:"❌ Did you went there? → ✅ Did you go there?",ex:["Yesterday we went to the park and played football.","Was she at the meeting? No, she wasn't."]},
+  {lvl:"A2",unit:"Глава 4",title:"Past Continuous",formula:"S + was/were + V-ing",desc:"Длительный процесс в конкретный момент в прошлом или фон, который прерывает короткое действие в Past Simple (when / while).",mistake:"❌ I cooked when you called. → ✅ I was cooking when you called.",ex:["While I was walking home, it started to rain.","At 9 o'clock they were still working."]},
+  {lvl:"A2",unit:"Глава 5",title:"Будущее время: will, be going to, Present Cont.",formula:"will + V1 | am/is/are going to + V1 | am/is/are + V-ing",desc:"will — спонтанное решение, обещание, мнение. going to — план/намерение или очевидный признак. Present Continuous — точная договорённость с временем и местом.",mistake:"❌ Look at those clouds! It will rain. → ✅ It is going to rain.",ex:["Wait, I'll help you carry that box!","I'm flying to Warsaw tomorrow at 10 a.m."]},
+  {lvl:"A2",unit:"Глава 6",title:"Исчисляемые/неисчисляемые, much/many, some/any",formula:"many / a few + мн.ч. | much / a little + неисчисл. | some (+) / any (-, ?)",desc:"Неисчисляемые (sugar, time, money, advice, information, news) всегда в ед.ч. и без -s. many/few — для штук, much/little — для массы, жидкостей и абстракций.",mistake:"❌ Useful advices / How many money? → ✅ Useful advice / How much money?",ex:["How much sugar do you take in your tea?","We have a few apples, but very little milk."]},
+  {lvl:"A2",unit:"Глава 7",title:"Артикли: a / an / the / нулевой",formula:"a (согл. звук) / an (гласн. звук) | the (конкретный) | Ø (вообще)",desc:"a/an — впервые или один из многих (an hour, но a university). the — объект конкретный, единственный или уже упоминался. Нулевой — мн.ч. и неисчисляемые вообще.",mistake:"❌ He is a honest man. → ✅ He is an honest man.",ex:["I bought a book yesterday. The book is really exciting.","Dogs are loyal animals."]},
+  {lvl:"A2",unit:"Глава 8",title:"Степени сравнения прилагательных и наречий",formula:"-er / the -est | more / the most | as + adj + as",desc:"Исключения: good–better–the best, bad–worse–the worst, far–farther/further. Наречия чаще с -ly (quickly), но fast, hard, late не меняются.",mistake:"❌ More bigger / the most best. → ✅ Bigger / the best.",ex:["London is bigger than my hometown.","This is the most interesting book I've read."]},
+  {lvl:"A2",unit:"Глава 9",title:"Местоимения и притяжательный падеж ('s)",formula:"I–me–my–mine | Tom's car (ед.ч.) | parents' house (мн.ч.)",desc:"my/your стоят перед существительным; mine/yours/hers/theirs — без существительного.",mistake:"❌ This book is my. → ✅ This book is mine.",ex:["Is this phone yours? No, it's my sister's.","He helped me carry my bags."]},
+  {lvl:"A2",unit:"Глава 10",title:"Модальные: can, could, must, have to, should",formula:"S + modal + V1 (без to и без -s)",desc:"mustn't — строгий ЗАПРЕТ! don't have to — НЕ ОБЯЗАТЕЛЬНО. should — совет.",mistake:"❌ You must to go. → ✅ You must go.",ex:["You mustn't park here, it's illegal.","You don't have to come early tomorrow."]},
+  {lvl:"A2",unit:"Глава 11",title:"Предлоги времени и места (at / on / in)",formula:"at (время, точка) | on (дни, даты, поверхность) | in (месяцы, годы, внутри)",desc:"at 9:30, on Monday, in May/2026. Перед last/next/this/every предлоги НЕ ставятся!",mistake:"❌ In Monday / on next week. → ✅ On Monday / next week.",ex:["The meeting starts at 9:30 on Monday in May.","I'll see you next Friday."]},
+
+  {lvl:"B1",unit:"Глава 12",title:"Present Perfect vs Past Simple",formula:"S + have/has + V3 (already, yet, just, ever, never, for, since)",desc:"Present Perfect — опыт без даты, незавершённый период (today) или результат сейчас. При закрытом прошлом времени (yesterday, in 2021) — только Past Simple.",mistake:"❌ I have been to Paris last year. → ✅ I went to Paris last year.",ex:["I have never been to Scotland.","She has lived here since 2018."]},
+  {lvl:"B1",unit:"Глава 13",title:"Present Perfect Continuous",formula:"S + have/has + been + V-ing",desc:"Действие началось в прошлом и длится до сих пор (for 2 hours, since morning) или только закончилось со следами процесса.",mistake:"❌ I learn English for 3 years. → ✅ I have been learning English for 3 years.",ex:["How long have you been waiting here?","Why are you tired? I've been running."]},
+  {lvl:"B1",unit:"Глава 14",title:"Прошлые привычки: Used to",formula:"+ used to V1 | - didn't use to V1 | ? Did S use to V1?",desc:"Регулярные действия/состояния в прошлом, которых больше нет. Для настоящего — usually + Present Simple.",mistake:"❌ I use to wake up early now. → ✅ I usually wake up early now.",ex:["When I was a kid, I used to play outside all day.","Did you use to have long hair?"]},
+  {lvl:"B1",unit:"Глава 15",title:"Zero & First Conditional + Придаточные времени",formula:"Zero: If+Pres, Pres | First: If/When/As soon as/Unless + Pres, will + V1",desc:"После if, when, until, as soon as, before в значении будущего WILL НЕ СТАВИТСЯ — используется Present Simple!",mistake:"❌ If it will rain, I stay home. → ✅ If it rains, I will stay home.",ex:["If you heat ice, it melts.","I will text you as soon as I arrive."]},
+  {lvl:"B1",unit:"Глава 16",title:"Страдательный залог (Passive Voice)",formula:"S + be (в нужном времени) + V3 (+ by / with)",desc:"Важен объект, а не исполнитель: is made, was built, will be sent, has been done, is being repaired.",mistake:"❌ This bridge built in 1894. → ✅ This bridge was built in 1894.",ex:["The bridge was built in 1894.","The report is being prepared right now."]},
+  {lvl:"B1",unit:"Глава 17",title:"Герундий (V-ing) vs Инфинитив (to + V1)",formula:"enjoy/avoid/suggest + V-ing | want/decide/hope + to V1",desc:"После ЛЮБОГО предлога (interested in, for, without, look forward to) всегда идёт герундий V-ing!",mistake:"❌ Thank you for help me. → ✅ Thank you for helping me.",ex:["She suggested going to a café.","I look forward to seeing you."]},
+  {lvl:"B1",unit:"Глава 18",title:"Определительные придаточные (Defining Relative)",formula:"who/that (люди) | which/that (вещи) | where (место) | whose (чей)",desc:"Уточняют слово без запятых. Если после союза есть другое подлежащее, союз можно опустить.",mistake:"❌ The hotel which we stayed... → ✅ The hotel where we stayed...",ex:["The woman who lives next door is a surgeon.","The hotel where we stayed was great."]},
+  {lvl:"B1",unit:"Глава 19",title:"Косвенная речь (Reported Speech)",formula:"say/tell sb (that) + сдвиг времени назад",desc:"Pres Simple → Past Simple, Past/Pres Perf → Past Perf, will → would. В косвенных вопросах прямой порядок слов без do/did.",mistake:"❌ He asked where did I live. → ✅ He asked where I lived.",ex:["She told me she was tired.","He asked if I could help him."]},
+  {lvl:"B1",unit:"Глава 20",title:"Вероятность (may/might/could), Question Tags, too/enough",formula:"may/might/could + V1 | too + adj | adj + enough / enough + noun",desc:"I am right, aren't I? Let's go, shall we? too — до прил., enough — после прил., но перед сущ.",mistake:"❌ Enough warm. → ✅ Warm enough.",ex:["Take an umbrella — it might rain later.","You like coffee, don't you?"]},
+
+  {lvl:"B2",unit:"Глава 21",title:"Past Perfect & Past Perfect Continuous",formula:"had + V3 | had been + V-ing",desc:"Показывает действие, которое произошло или длилось ДО другого момента в прошлом.",mistake:"❌ When I arrived, the train already left. → ✅ ...had already left.",ex:["By the time we arrived, the film had already started.","She was tired because she had been studying all night."]},
+  {lvl:"B2",unit:"Глава 22",title:"Future Continuous & Future Perfect",formula:"will be + V-ing (процесс) | will have + V3 (к сроку)",desc:"will be doing — в разгаре в момент будущего; will have done — завершится к сроку (by Friday, by 2030).",mistake:"❌ By 2030 I will finish it. → ✅ By 2030 I will have finished it.",ex:["This time tomorrow I will be flying to London.","By Friday, I will have finished the report."]},
+  {lvl:"B2",unit:"Глава 23",title:"Second & Third Conditionals",formula:"2nd: If + Past, would V1 | 3rd: If + had V3, would have V3",desc:"2-й тип — нереальное/маловероятное сейчас (If I were you). 3-й тип — сожаление о несбывшемся прошлом.",mistake:"❌ If I would have time... → ✅ If I had time...",ex:["If I had more free time, I would learn Japanese.","If she had left earlier, she wouldn't have missed the train."]},
+  {lvl:"B2",unit:"Глава 24",title:"Конструкции сожаления: I wish / If only",formula:"wish + Past (сейчас) | wish + had V3 (прошлое) | wish + sb + would V1",desc:"Сожаление о настоящем — Past Simple; о прошлом — Past Perfect; раздражение чужим поведением — would.",mistake:"❌ I wish I have a car. → ✅ I wish I had a car.",ex:["I wish I knew more academic vocabulary.","I wish it would stop raining!"]},
+  {lvl:"B2",unit:"Глава 25",title:"Модальная дедукция (выводы)",formula:"must / can't / might + V1 (сейчас) | + have V3 (прошлое)",desc:"must — 99% уверен; can't — невозможно (НЕ mustn't!); should have V3 — надо было сделать.",mistake:"❌ He mustn't have done it. → ✅ He can't have done it.",ex:["The lights are off. They must have gone out.","You should have checked the deadline earlier."]},
+  {lvl:"B2",unit:"Глава 26",title:"Used to vs Be used to vs Get used to",formula:"used to V1 | be used to V-ing/noun | get used to V-ing/noun",desc:"В be/get used to слово «to» — предлог, поэтому после него ставится существительное или V-ing!",mistake:"❌ I am used to wake up early. → ✅ I am used to waking up early.",ex:["I got used to driving on the left.","She is used to working under pressure."]},
+  {lvl:"B2",unit:"Глава 27",title:"Каузатив (have / get something done)",formula:"S + have / get + object + V3",desc:"Действие выполняет нанятый мастер/сервис по вашему заказу.",mistake:"❌ I cut my hair at the salon. → ✅ I had my hair cut at the salon.",ex:["We need to have the AC repaired before summer.","She got her passport renewed last week."]},
+  {lvl:"B2",unit:"Глава 28",title:"Non-defining Relative & Complex Passive",formula:"..., who/which ..., (без that!) | is said/believed + to V1 / to have V3",desc:"Запятые обязательны, союз that запрещён. Запятая + which относится ко всему предложению.",mistake:"❌ My sister, that lives in Prague... → ✅ My sister, who lives in Prague...",ex:["He passed easily, which surprised everyone.","The economy is expected to recover next year."]},
+  {lvl:"B2",unit:"Глава 29",title:"Смена смысла: stop, remember, try, regret",formula:"stop + V-ing (бросить) vs to V1 (остановиться ради) | remember + V-ing vs to V1",desc:"try + V-ing — эксперимент; try + to V1 — усилие. remember + to V1 — не забыть сделать.",mistake:"❌ Remember locking the door! → ✅ Remember to lock the door!",ex:["I stopped smoking three years ago.","We stopped to buy some coffee."]},
+  {lvl:"B2",unit:"Глава 30",title:"Связки уступки и географические артикли",formula:"Although + S + V | Despite / In spite of + noun / V-ing",desc:"После despite предлог of не ставится. Артикль THE с океанами, морями, реками, пустынями и странами во мн.ч. / с Republic, States, Kingdom.",mistake:"❌ Despite of the rain... → ✅ Despite the rain...",ex:["Despite the heavy rain, the concert went ahead.","She flew across the Atlantic to the Netherlands."]},
+
+  {lvl:"C1",unit:"Глава 31",title:"Инверсия после отрицательных наречий",formula:"Never / Seldom / Rarely / Not only / Little + Aux + S + V",desc:"Выносим наречие в начало и ставим вопросительный порядок слов (вспомогательный глагол перед подлежащим).",mistake:"❌ Not only he arrived late... → ✅ Not only did he arrive late...",ex:["Not only did he arrive late, but he also forgot the files.","Seldom have I heard such a compelling argument."]},
+  {lvl:"C1",unit:"Глава 32",title:"Hardly... when / No sooner... than / Only after...",formula:"No sooner had S V3 than S V2 | Only after + clause + Aux + S + V",desc:"Hardly/Scarcely + when; No sooner + than. При Only after/when инверсия во ВТОРОЙ части предложения!",mistake:"❌ No sooner had we arrived when... → ✅ No sooner had we arrived than...",ex:["No sooner had we arrived than the storm broke out.","Only after reading the report did she realise the risk."]},
+  {lvl:"C1",unit:"Глава 33",title:"Расщеплённые предложения (Cleft Sentences)",formula:"It is/was X that/who... | What S V is/was...",desc:"Служат для логического ударения и контраста в IELTS Speaking & Writing.",mistake:"❌ What the city needs are housing. → ✅ What the city needs is housing.",ex:["What the region urgently needs is affordable housing.","It was her persistence that turned the project around."]},
+  {lvl:"C1",unit:"Глава 34",title:"Причастные обороты (Participle Clauses)",formula:"V-ing (актив) | V3 (пассив) | Having + V3 (ранее)",desc:"Подлежащее оборота и главной части обязано совпадать (иначе ошибка dangling participle).",mistake:"❌ Walking down, the building looked huge. → ✅ Walking down, I noticed how huge it looked.",ex:["Seen from the hill, the city looks tiny.","Having finished the draft, she checked every citation."]},
+  {lvl:"C1",unit:"Глава 35",title:"Mixed Conditionals и альтернативы If",formula:"If + had V3, would V1 | Provided that / In case / Were it not for",desc:"Смешиваем прошлое условие с настоящим результатом. in case = на случай если.",mistake:"❌ If he took that degree, he would be rich now. → ✅ If he had taken that degree...",ex:["If he had taken that degree, he would be a senior engineer now.","Take an umbrella in case the weather changes."]},
+  {lvl:"C1",unit:"Глава 36",title:"Номинализация и академический стиль",formula:"Глагол/прил. → Существительное (grow → growth, rely → reliance)",desc:"Ключ к IELTS Writing 7.5+: переводим личные фразы в абстрактные именные группы.",mistake:"❌ When cities grow fast, air gets bad. → ✅ Rapid urbanisation exacerbates pollution.",ex:["The rapid expansion of urban centres has strained infrastructure."]},
+  {lvl:"C1",unit:"Глава 37",title:"Future in the Past, Эллипсис и Замещение",formula:"was going to / was about to / was due to | so / not / do so",desc:"Описание прошлых планов и избегание повторов (I think so / I hope not).",mistake:"❌ I hope no. → ✅ I hope not.",ex:["I was about to leave when the client called.","Will it succeed? Experts believe so."]},
+
+  {lvl:"C2",unit:"Глава 38",title:"Сослагательное наклонение (Mandative Subjunctive)",formula:"insist / vital / imperative that + S + V1 (голый инфинитив без -s и be)",desc:"После глаголов требования и прилагательных важности ставится чистый инфинитив (be, submit, remain).",mistake:"❌ Insisted that the report is published. → ✅ ...that the report be published.",ex:["The committee insisted that the report be published immediately.","It is imperative that every applicant submit the form on time."]},
+  {lvl:"C2",unit:"Глава 39",title:"Инвертированные условные (без If)",formula:"Should + S + V1 | Were + S + to V1 | Had + S + V3",desc:"Опускаем if. Отрицание ставится ПОСЛЕ подлежащего (Had it NOT been for...).",mistake:"❌ Hadn't it been for your help... → ✅ Had it not been for your help...",ex:["Were you to reconsider the offer, please contact us.","Had it not been for her insight, we would have failed."]},
+  {lvl:"C2",unit:"Глава 40",title:"Фронтинг и инверсия с So / Such / Предлогами",formula:"So + adj + V + S + that... | Prep. phrase + V + S",desc:"Вынос прилагательного или обстоятельства места в начало для выразительности.",mistake:"❌ So compelling the argument was... → ✅ So compelling was the argument...",ex:["So compelling was the argument that nobody objected.","In the doorway stood a figure wrapped in shadow."]},
+  {lvl:"C2",unit:"Глава 41",title:"Уступительные обороты (Try as I might / Adj + as)",formula:"V1 + as + S + may/might | Adj + as/though + S + V",desc:"Идиоматичный способ сказать «как бы ни...», «несмотря на то что...».",mistake:"❌ As I tried hard, I failed. → ✅ Try as I might, I couldn't solve it.",ex:["Try as I might, I couldn't recall his name.","Hard though it may seem, daily consistency pays off."]},
+  {lvl:"C2",unit:"Глава 42",title:"Академическое смягчение (Hedging) и модальность",formula:"may well | would appear to | cannot but + V1 | need hardly",desc:"Позволяет избегать категоричных обобщений в IELTS Band 8.5–9.0.",mistake:"❌ Tech always ruins communication. → ✅ Constant connectivity may well erode communication.",ex:["This shift may well redefine labour markets.","One cannot but admire their resilience."]},
+  {lvl:"C2",unit:"Глава 43",title:"Эмфатическое do/did и книжные формулы",formula:"S + do/does/did + V1 | Be that as it may | Suffice it to say",desc:"Усиление утверждения и идиоматические связки высшего уровня.",mistake:"❌ I do appreciated your help. → ✅ I do appreciate (или did appreciate) your help.",ex:["I do appreciate your patience during this transition.","Be that as it may, the deadline remains unchanged."]}
 ];
 
-const QUIZ_QUESTIONS = [
-  {level:"A2",topic:"Present Simple vs Cont.",q:"She usually ____ to work by bus, but today she ____ a taxi.",options:["go / takes","goes / is taking","is going / takes","goes / take"],answer:1,exp:"Обычно (usually) → Present Simple (goes); временно сегодня (today) → Present Continuous (is taking)."},
-  {level:"A2",topic:"Past Simple",q:"Yesterday we ____ to the park and ____ football.",options:["go / play","goed / played","went / played","gone / playing"],answer:2,exp:"Yesterday → Past Simple (went / played)."},
-  {level:"A2",topic:"Comparatives",q:"This hotel is ____ than the one near the station.",options:["cheaper","more cheap","cheapest","the cheaper"],answer:0,exp:"Короткое прилагательное cheap → cheaper than."},
-  {level:"A2",topic:"Much / Many",q:"How ____ sugar do you take in your tea?",options:["many","much","few","a lot"],answer:1,exp:"Sugar неисчисляемое → How much."},
-  {level:"A2",topic:"Modal should",q:"You look tired. You ____ go to bed early.",options:["mustn't","have","should","can't"],answer:2,exp:"Совет → should + V1."},
-  {level:"B1",topic:"Present Perfect",q:"I ____ in London since 2022.",options:["live","have lived","am living","lived"],answer:1,exp:"Началось в прошлом и длится → Present Perfect."},
-  {level:"B1",topic:"First Conditional",q:"If it ____ tomorrow, we will stay home.",options:["rains","will rain","rained","is raining"],answer:0,exp:"После if в First Conditional → Present Simple."},
-  {level:"B1",topic:"Passive Voice",q:"Thousands of cars ____ here every year.",options:["produce","are producing","are produced","produced"],answer:2,exp:"Страдательный залог → are produced."},
-  {level:"B1",topic:"Used to",q:"As a child, I ____ ride my bike to school.",options:["use to","used to","am used to","was use to"],answer:1,exp:"Привычка в прошлом → used to + V1."},
-  {level:"B1",topic:"Gerund",q:"She enjoys ____ English podcasts.",options:["listening to","to listen to","listen","listened to"],answer:0,exp:"После enjoy → герундий (-ing) + предлог to."},
-  {level:"B2",topic:"Third Conditional",q:"If I had known about the traffic, I ____ earlier.",options:["will leave","would leave","would have left","left"],answer:2,exp:"Нереальное прошлое → would have + V3."},
-  {level:"B2",topic:"Reported Speech",q:"He asked me where ____ the previous weekend.",options:["did I go","I had gone","had I gone","I went to"],answer:1,exp:"Прямой порядок слов + Past Perfect."},
-  {level:"B2",topic:"Relative Clauses",q:"That's the neighbour ____ dog barks all night.",options:["who","which","whom","whose"],answer:3,exp:"Принадлежность → whose."},
-  {level:"B2",topic:"Modal Deduction",q:"The ground is wet; it ____ during the night.",options:["must rain","must have rained","should rain","can't rain"],answer:1,exp:"Уверенный вывод о прошлом → must have + V3."},
-  {level:"B2",topic:"Wish",q:"I wish I ____ more fluent in English.",options:["were","am","will be","have been"],answer:0,exp:"После wish для настоящего → Past Simple (were)."},
-  {level:"C1",topic:"Inversion",q:"____ such a compelling analysis of the crisis.",options:["Rarely I have read","Rarely have I read","I rarely have read","Have I rarely read"],answer:1,exp:"После Rarely в начале → инверсия."},
-  {level:"C1",topic:"Cleft Sentences",q:"____ economists most is wage stagnation.",options:["That worries","It worries what","What worries","Which worries"],answer:2,exp:"Wh-cleft sentence → What + verb."},
-  {level:"C1",topic:"Collocation",q:"Noisy offices are rarely conducive ____ deep focus.",options:["for","to","with","at"],answer:1,exp:"Be conducive to something."},
-  {level:"C1",topic:"Concession",q:"____ the setback, they raised funding.",options:["Although","Despite","Even though","Whereas"],answer:1,exp:"После Despite идёт существительное."},
-  {level:"C1",topic:"Participle Clause",q:"____ all the data, they revised the model.",options:["Having reviewed","Have reviewed","Reviewed","Being review"],answer:0,exp:"Перфектное причастие Having + V3."},
-  {level:"C2",topic:"Mixed Conditional",q:"Had they acted sooner, the district ____ underwater today.",options:["would not be","would not have been","will not be","had not been"],answer:0,exp:"Условие в прошлом → результат сейчас (would not be)."},
-  {level:"C2",topic:"Subjunctive",q:"They insisted that the report ____ submitted Friday.",options:["is","be","was","would be"],answer:1,exp:"После insist → голый инфинитив be."},
-  {level:"C2",topic:"Emphasis",q:"Little ____ that the policy would spark protests.",options:["they knew","did they know","knew they","they did know"],answer:1,exp:"Little в начале → инверсия did they know."},
-  {level:"C2",topic:"Nuanced Choice",q:"The law aims to ____ the harm of plastics.",options:["effect","mitigate","escalate","aggravate"],answer:1,exp:"Mitigate = смягчать ущерб."},
-  {level:"C2",topic:"Linker",q:"The method worked, ____ at a high cost.",options:["albeit","despite","moreover","thus"],answer:0,exp:"Albeit = хотя и / пусть и."}
+const TENSES_TABLE=[
+  ["Simple","V1 / V-s (I work)","V2 / V-ed (I worked)","will + V1 (I will work)"],
+  ["Continuous","am/is/are + V-ing","was/were + V-ing","will be + V-ing"],
+  ["Perfect","have/has + V3","had + V3","will have + V3"],
+  ["Perf. Cont.","have/has been + V-ing","had been + V-ing","will have been + V-ing"]
 ];
 
-const WRITING_PROMPTS = [
-  {id:"w_a2",level:"A2",type:"Short Email",mins:15,goal:80,title:"[A2] Email другу о выходных",text:"Write a short email (80–100 words): what you did last weekend, the weather, and ask about your friend's plans."},
-  {id:"w_b1",level:"B1",type:"Opinion Essay",mins:20,goal:130,title:"[B1] Английский онлайн или в классе",text:"Do you prefer learning English online or in a classroom? Give 2 reasons and an example (120–150 words)."},
-  {id:"w_b2",level:"B2",type:"IELTS Task 2 Starter",mins:35,goal:220,title:"[B2] Учёба за границей",text:"More students choose to study abroad. What are the main advantages and disadvantages?"},
-  {id:"w_c1",level:"C1",type:"IELTS Task 2",mins:40,goal:250,title:"[C1] ИИ-репетиторы vs учителя",text:"Some believe AI tutors will eventually replace human teachers. To what extent do you agree or disagree?"},
-  {id:"w_c2",level:"C2",type:"IELTS Task 2 Band 8.5–9",mins:40,goal:280,title:"[C2] Рост экономики и экология",text:"Is continuous economic growth fundamentally incompatible with sustainability? Discuss both views and give a nuanced position."}
-];
-const WRITING_CHECKS = {
-  A2:["Ответил на все пункты.","Правильные времена.","Есть and/but/because/so.","≥ 80 слов."],
-  B1:["Вступление, основная часть, вывод.","Связки firstly/however/finally.","Нет частых повторов.","≥ 130 слов."],
-  B2:["1 идея = 1 абзац.","Сложные предложения.","Точные коллокации.","≥ 220 слов."],
-  C1:["Глубокие аргументы с примерами.","Логичные переходы.","Академическая лексика.","Сложная грамматика."],
-  C2:["Тонкая позиция с контраргументами.","Естественная связность.","Точный регистр.","Безупречная грамматика."]
-};
-
-const SPEAKING_PROMPTS = {
-  1:[
-    {level:"A2",q:"Where do you live? Do you like your city?"},
-    {level:"B1",q:"How do you usually travel to work or school?"},
-    {level:"B2",q:"Has your routine changed in the last two years?"},
-    {level:"C1",q:"Does multitasking boost productivity or hurt it?"},
-    {level:"C2",q:"How has constant connectivity altered your sense of leisure?"}
+const GRAMMAR_QUIZ={
+  A2:[
+    {topic:"Present Simple vs Cont.",q:"She usually ____ to work by bus, but today she ____ a taxi.",opts:["go / takes","goes / is taking","is going / takes","goes / take"],a:1},
+    {topic:"Past Simple",q:"Yesterday we ____ to the park and ____ football.",opts:["go / play","goed / played","went / played","gone / playing"],a:2},
+    {topic:"Much / Many",q:"How ____ sugar do you take in your tea?",opts:["many","much","few","a lot"],a:1},
+    {topic:"Articles",q:"He is ____ honest man and works at ____ university.",opts:["a / an","an / a","an / an","the / an"],a:1}
   ],
-  2:[
-    {level:"A2",q:"Describe your favourite day of the week.\n• what you do\n• who you meet\n• why you like it."},
-    {level:"B1",q:"Describe a place you visited that you really liked.\n• where & when\n• what you did\n• why it was special."},
-    {level:"B2",q:"Describe a useful skill you learned recently.\n• what it is\n• how you learned it\n• how it helps now."},
-    {level:"C1",q:"Describe a challenging decision that turned out well.\n• options considered\n• why it worked."},
-    {level:"C2",q:"Describe a public policy change that reshaped daily life.\n• who benefited/struggled\n• long-term impact."}
+  B1:[
+    {topic:"Present Perfect",q:"I ____ never ____ to Scotland, but I'd love to go.",opts:["have / been","has / been","did / go","am / going"],a:0},
+    {topic:"First Conditional",q:"If it ____ tomorrow, we will stay at home.",opts:["will rain","rained","rains","rain"],a:2},
+    {topic:"Passive Voice",q:"This bridge ____ built in 1894.",opts:["is","has","was","were"],a:2},
+    {topic:"Gerund",q:"Thank you so much for ____ me with my luggage.",opts:["help","to help","helping","helped"],a:2}
   ],
-  3:[
-    {level:"A2",q:"Why do young people enjoy travelling?"},
-    {level:"B1",q:"Is learning English easier today than 20 years ago?"},
-    {level:"B2",q:"Should schools teach finance and cooking?"},
-    {level:"C1",q:"Should governments regulate AI or avoid stifling innovation?"},
-    {level:"C2",q:"How can societies balance individual liberty with collective wellbeing?"}
+  B2:[
+    {topic:"Second Conditional",q:"If I ____ more free time, I would learn Japanese.",opts:["have","had","would have","will have"],a:1},
+    {topic:"Modals of Deduction",q:"The lights are off. They ____ have gone out.",opts:["must","can","should","need"],a:0},
+    {topic:"Be Used To",q:"It was hard at first, but now I'm used to ____ early.",opts:["wake up","waking up","woke up","woken up"],a:1},
+    {topic:"Despite",q:"____ the heavy rain, the concert went ahead.",opts:["Although","Even though","Despite","Despite of"],a:2}
+  ],
+  C1:[
+    {topic:"Inversion",q:"Not only ____ late, but he also forgot the documents.",opts:["he arrived","did he arrive","arrived he","was he arrive"],a:1},
+    {topic:"Participle Clauses",q:"____ from the top of the hill, the city looks tiny.",opts:["Seeing","Seen","Having see","To see"],a:1},
+    {topic:"No sooner",q:"No sooner had we arrived ____ the storm broke out.",opts:["when","than","that","as"],a:1}
+  ],
+  C2:[
+    {topic:"Subjunctive",q:"The committee insisted that the report ____ published immediately.",opts:["is","be","was","would be"],a:1},
+    {topic:"Inverted Conditional",q:"____ to reconsider the offer, please contact us by Friday.",opts:["If you were","Were you","Should you were","Had you"],a:1},
+    {topic:"So Inversion",q:"So compelling ____ that nobody raised a single objection.",opts:["the argument was","was the argument","did the argument","argument was"],a:1}
   ]
 };
-const SPEAKING_PHRASES = {
-  A2:["In my opinion…","I think… because…","For example…","Actually, I prefer…"],
-  B1:["From my point of view…","On the one hand…","To be honest…","The main reason is…"],
-  B2:["It really depends on…","As far as I'm concerned…","Having said that…","Overall…"],
-  C1:["It's a double-edged sword.","On the whole, I lean towards…","What strikes me most…","Broadly speaking…"],
-  C2:["It boils down to a trade-off…","That premise warrants scrutiny.","It's by no means clear-cut.","Viewed through a broader lens…"]
+
+const WRITING_TASKS={
+  A2:{title:"[A2] Email другу о выходных",type:"Short Email",min:80,prompt:"Write a short email (80–100 words): what you did last weekend, the weather, and ask about your friend's plans.",checks:["Ответил на все пункты.","Правильные времена.","Есть and/but/because/so.","≥ 80 слов."]},
+  B1:{title:"[B1] Мнение о работе из дома",type:"Opinion Paragraph",min:120,prompt:"Write 120–150 words: Is working from home better than working in an office? Give 2 reasons and an example.",checks:["Чёткая позиция во вступлении.","2 аргумента + пример.","Слова-связки (However, In addition).","≥ 120 слов."]},
+  B2:{title:"[B2] IELTS Writing Task 2",type:"Advantage / Disadvantage",min:220,prompt:"Some people think AI will replace many jobs, while others believe it will create new opportunities. Discuss both views and give your opinion.",checks:["4 чётких абзаца.","Раскрыты обе точки зрения.","Академическая лексика без сленга.","≥ 220 слов."]},
+  C1:{title:"[C1] IELTS Academic Essay",type:"Problem & Solution",min:250,prompt:"Urban populations are growing rapidly, leading to housing shortages and pollution. What are the main causes and viable solutions?",checks:["Развёрнутые тезисы + примеры.","Сложная грамматика (inversion, passive).","Лексика уровня AWL.","≥ 250 слов."]},
+  C2:{title:"[C2] Nuanced Policy Essay",type:"Critical Discussion",min:280,prompt:"To what extent should governments regulate algorithmic media to protect public discourse without infringing on free speech?",checks:["Тонкая аргументация и контраргументы.","Идиоматическая точность и коллокации.","Связность (cohesion) уровня Band 8.5+.","≥ 280 слов."]}
 };
 
-const READING_PASSAGES = [
-  {id:"rd_a2",level:"A2",title:"[A2] The Saturday Market",p:["Every Saturday morning there is a big market in Riverford from 8 a.m. to 2 p.m. People buy fresh fruit, vegetables, bread, and flowers.","Anna works at the bakery stall with her brother Tom. Their stall is popular, so customers wait in line. After work Anna drinks hot tea in the park."],q:[
-    {q:"1. [T/F/NG] The market closes at 2 p.m.",o:["TRUE","FALSE","NOT GIVEN"],a:0,e:"TRUE — «to 2 p.m.»"},
-    {q:"2. [T/F/NG] Anna works with her sister.",o:["TRUE","FALSE","NOT GIVEN"],a:1,e:"FALSE — с братом Томом."}
-  ]},
-  {id:"rd_b1",level:"B1",title:"[B1] Online vs Classroom Learning",p:["Online courses let students learn from home, saving time and transport costs. Apps make 10-minute daily practice easy.","Yet classrooms help learners make friends and get instant feedback from teachers. Most people prefer a mix of both."],q:[
-    {q:"1. [T/F/NG] Online courses save travel time.",o:["TRUE","FALSE","NOT GIVEN"],a:0,e:"TRUE — прямо указано."},
-    {q:"2. [T/F/NG] Classrooms are always cheaper than apps.",o:["TRUE","FALSE","NOT GIVEN"],a:2,e:"NOT GIVEN — цены не сравниваются."}
-  ]},
-  {id:"rd_b2",level:"B2",title:"[B2] The Rise of Hybrid Work",p:["Managers initially feared remote work would hurt output, yet surveys showed staff completed as much work or more by skipping commutes.","However, junior staff often feel isolated online. Hybrid models — 2–3 office days plus remote days — became the preferred compromise."],q:[
-    {q:"1. [T/F/NG] Managers expected productivity to rise sharply.",o:["TRUE","FALSE","NOT GIVEN"],a:1,e:"FALSE — они боялись падения."},
-    {q:"2. [T/F/NG] Hybrid work blends office and remote days.",o:["TRUE","FALSE","NOT GIVEN"],a:0,e:"TRUE."}
-  ]},
-  {id:"rd_c1",level:"C1",title:"[C1] AI in Healthcare",p:["Diagnostic algorithms sometimes surpass radiologists at spotting early illness, easing pressure on understaffed hospitals.","Still, AI struggles with rare anomalies and legal liability remains ambiguous. Experts see AI augmenting rather than replacing doctors."],q:[
-    {q:"1. [T/F/NG] Legal liability for AI errors is settled globally.",o:["TRUE","FALSE","NOT GIVEN"],a:1,e:"FALSE — «remains ambiguous»."},
-    {q:"2. [MCQ] Experts expect AI to:",o:["replace doctors","support doctors","be banned"],a:1,e:"Верно: augments rather than replaces."}
-  ]},
-  {id:"rd_c2",level:"C2",title:"[C2] Urban Green Spaces",p:["Access to greenery fosters directed attention restoration, allowing overworked cognitive circuits to recover from intrusive city stimuli.","Yet flagship parks can spur gentrification and displace poorer residents. Planners now favour modest 'just green enough' pocket parks that yield savings by mitigating urban heat islands."],q:[
-    {q:"1. [T/F/NG] Flagship parks have sometimes displaced low-income residents.",o:["TRUE","FALSE","NOT GIVEN"],a:0,e:"TRUE — прямо указано."},
-    {q:"2. [T/F/NG] Pocket parks cost half as much as waterfront parks.",o:["TRUE","FALSE","NOT GIVEN"],a:2,e:"NOT GIVEN — точного сравнения нет."}
-  ]}
-];
+const SPEAKING_DATA={
+  A2:{p1:"Where do you live? Do you like your city?",p2:"Describe your favourite café or restaurant. Say where it is, what you eat there, and why you like it.",p3:"Do people in your country prefer eating at home or eating out?",phrases:["In my opinion...","I think... because...","For example...","Actually, I prefer..."]},
+  B1:{p1:"How do you usually travel to work or school?",p2:"Describe a memorable trip you took. Say where you went, who you went with, and what made it special.",p3:"How has tourism changed in your country over the last 10 years?",phrases:["To be honest...","One main reason is that...","On the other hand...","That reminds me of..."]},
+  B2:{p1:"Do you think technology makes people more or less sociable?",p2:"Describe a skill you would like to learn in the future and explain why it would be useful.",p3:"Should schools focus more on practical life skills than academic subjects?",phrases:["From my perspective...","It goes without saying that...","Taking everything into account...","A prime example would be..."]},
+  C1:{p1:"Does multitasking boost productivity or hurt it?",p2:"Describe a difficult decision you had to make under pressure and what you learned from it.",p3:"To what extent does remote work reshape urban architecture and local economies?",phrases:["Broadly speaking...","There is a compelling argument that...","Conversely, one could argue...","This stems largely from..."]},
+  C2:{p1:"How has constant connectivity altered your sense of leisure?",p2:"Discuss a book or lecture that fundamentally challenged your worldview.",p3:"Is true objectivity achievable in modern journalism, or is bias inherent in storytelling?",phrases:["Nuance is crucial here...","By the same token...","To put it succinctly...","It is a double-edged sword insofar as..."]}
+};
 
-function buildCoreWords() {
-  return CORE_WORDS_RAW.map((r, idx) => ({ id: "cw_" + idx, level: r[0], word: r[1], trans: r[2], ex: r[3] }));
-}
-const DEFAULT_WORDS = buildCoreWords();
+const READING_DATA={
+  A2:{title:"Morning Routines Around the World",text:"Many people start their day with coffee or tea, but breakfast habits vary. In Japan, a traditional breakfast often includes rice, miso soup, and grilled fish. In Italy, people usually prefer something sweet, like a cappuccino and a croissant at a local bar.",q:"What is common in a traditional Italian breakfast?",opts:["Rice and fish","Coffee and a sweet pastry","Soup and toast"],a:1},
+  B1:{title:"The Rise of Micro-Libraries",text:"In many neighbourhoods, small wooden boxes filled with books have appeared on street corners. Anyone can take a book to read or leave one behind for others. These micro-libraries encourage reading and help neighbours connect.",q:"How do micro-libraries work?",opts:["You pay a monthly fee","Take a book or leave one","Only students can use them"],a:1},
+  B2:{title:"Why Boredom Sparks Creativity",text:"Psychologists have found that constant phone scrolling prevents the brain from entering 'default mode'—a state of daydreaming linked to creative problem-solving. Allowing yourself 15 minutes of boredom without screens can actually boost original thinking.",q:"What happens when we constantly scroll on our phones?",opts:["We solve problems faster","We block the daydreaming state","Memory improves immediately"],a:1},
+  C1:{title:"The Paradox of Choice",text:"While consumer culture equates abundance with freedom, behavioural economics reveals that excessive choice often triggers decision fatigue. When confronted with 30 variants of a product, buyers frequently experience post-purchase regret—or walk away empty-handed.",q:"What does 'decision fatigue' lead to according to the text?",opts:["Higher customer loyalty","Regret or avoiding a purchase","Faster decision making"],a:1},
+  C2:{title:"Linguistic Relativity Revisited",text:"Though strong determinism—the notion that language strictly confines thought—has been largely discredited, subtler cross-linguistic effects persist. Speakers of languages with absolute cardinal directions consistently demonstrate superior spatial orientation even in unfamiliar interiors.",q:"What is the modern scientific consensus described here?",opts:["Language completely controls all thought","Subtle cognitive differences exist across languages","Spatial skills are unrelated to language"],a:1}
+};
 
-// State & Migration
-let state = loadState();
-let selectedLevel = state.selectedLevel || "ALL";
-let currentCard = null, cardFlipped = false;
-let qIndex = 0, quizScore = 0, quizAnswered = 0;
-let curVerb = null, verbScore = 0, verbTotal = 0;
-let phQ = null, phScore = 0, phTotal = 0;
-let writingTimerId = null, writingSeconds = 40 * 60;
-let speakingTimerId = null, currentSpeakingText = "";
+const defaultState={xp:0,streak:1,level:"A2",tab:"plan",milestones:[],customWords:[],drafts:[],speakingSaved:[],srsIndex:0,srsFlipped:false,verbScore:{right:0,total:0},phrasalScore:{right:0,total:0},grammarScore:{right:0,total:0},grammarIdx:0,speakingPart:"p1"};
+let state=JSON.parse(localStorage.getItem("apex_v3_state")||"null")||defaultState;
+if(!state.speakingSaved)state.speakingSaved=[];
 
-function defaultState() {
-  return { selectedLevel:"ALL", roadmapDone:{}, xp:0, streak:1, lastVisit:new Date().toDateString(), customWords:[], srs:{}, essays:[] };
+let currentVerb=IRREGULAR_VERBS[Math.floor(Math.random()*IRREGULAR_VERBS.length)];
+let currentPhrasalQuiz=null,writingTimer=null,writingSeconds=900;
+let speakingTimer=null,speakingSeconds=120,speakingPhase="idle";
+let recognition=null,isListening=false,speakStartTs=null,speakElapsedSec=0,speakTranscriptText="",speakNotesText="";
+let grammarShowQuiz=false,grammarShowTenses=false,grammarAnswered=false,readingAnswered=false;
+
+function saveState(){localStorage.setItem("apex_v3_state",JSON.stringify(state));updateStatsUI();}
+function addXP(n){state.xp+=n;saveState();}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>{t.style.display="none";},2400);}
+function speak(txt){if(!("speechSynthesis"in window))return showToast("Озвучка не поддерживается");stopMicIfRunning();window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=.92;window.speechSynthesis.speak(u);}
+
+function updateStatsUI(){
+  document.getElementById("statStreak").textContent=state.streak;
+  document.getElementById("statXP").textContent=state.xp;
+  document.getElementById("statPct").textContent=Math.round((state.milestones.length/MILESTONES.length)*100);
+  document.getElementById("ieltsBadge").textContent=IELTS_MAP[state.level];
+  document.querySelectorAll(".lvl-btn").forEach(b=>b.classList.toggle("active",b.dataset.lvl===state.level));
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));
 }
-function loadState() {
-  try {
-    let raw = localStorage.getItem(STORAGE_KEY_V3);
-    if (!raw) {
-      for (const k of OLD_KEYS) {
-        const oldRaw = localStorage.getItem(k);
-        if (oldRaw) {
-          const old = JSON.parse(oldRaw);
-          return Object.assign(defaultState(), {
-            xp: old.xp||0, streak: old.streak||1, lastVisit: old.lastVisit||new Date().toDateString(),
-            customWords: (old.customWords||[]).map(w => ({ id: w.id||("c_"+Math.random()), level: (w.level||"B1").slice(0,2).toUpperCase().replace(/[^AB12C]/g,"")||"B1", word: w.word, trans: w.trans, ex: w.ex||"" })),
-            srs: old.srs||{}, essays: old.essays||[]
-          });
-        }
-      }
-      return defaultState();
-    }
-    const p = Object.assign(defaultState(), JSON.parse(raw));
-    const today = new Date().toDateString();
-    if (p.lastVisit !== today) {
-      const y = new Date(Date.now() - 86400000).toDateString();
-      p.streak = p.lastVisit === y ? (p.streak||0) + 1 : 1;
-      p.lastVisit = today;
-    }
-    return p;
-  } catch { return defaultState(); }
-}
-function saveState() {
-  state.selectedLevel = selectedLevel;
-  try { localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(state)); } catch { showToast("Память браузера заполнена — удали часть импорта"); }
-  updateHeader();
-}
-function addXP(n) { state.xp = (state.xp||0) + n; saveState(); }
-function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function showToast(msg) {
-  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._id); t._id = setTimeout(() => t.classList.remove("show"), 2300);
-}
-function updateHeader() {
-  document.getElementById("streakCount").textContent = state.streak || 1;
-  document.getElementById("xpCount").textContent = state.xp || 0;
-  const done = ROADMAP.filter(r => state.roadmapDone[r[0]]).length;
-  const pct = Math.round(done / ROADMAP.length * 100);
-  document.getElementById("overallPct").textContent = pct + "%";
-  document.getElementById("roadmapBar").style.width = pct + "%";
-  document.getElementById("roadmapLabel").textContent = `${done} из ${ROADMAP.length} (${pct}%)`;
-  document.getElementById("homeTotalWords").textContent = DEFAULT_WORDS.length + (state.customWords||[]).length;
-}
-function filterLvl(items, getLvl) {
-  if (selectedLevel === "ALL") return items;
-  const f = items.filter(x => getLvl(x) === selectedLevel);
-  return f.length ? f : items;
+function getAllWords(){return[...DEFAULT_WORDS,...state.customWords];}
+function getFilteredWords(){const a=getAllWords();if(state.level==="ALL")return a;const f=a.filter(w=>w.lvl===state.level);return f.length?f:a;}
+function getEffectiveLevel(){return state.level==="ALL"?"A2":state.level;}
+
+function render(){
+  updateStatsUI();
+  const c=document.getElementById("tabContent");
+  ({plan:renderPlan,vocab:renderVocab,verbs:renderVerbs,phrasal:renderPhrasal,slang:renderSlang,grammar:renderGrammar,writing:renderWriting,speaking:renderSpeaking,reading:renderReading})[state.tab](c);
 }
 
-document.querySelectorAll(".lvl-btn").forEach(b => b.addEventListener("click", () => setLevel(b.dataset.lvl)));
-function setLevel(lvl) {
-  selectedLevel = lvl;
-  document.querySelectorAll(".lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.lvl === lvl));
-  document.getElementById("lvlIeltsHint").textContent = LEVEL_IELTS[lvl] || "";
-  const label = lvl === "ALL" ? "A2–C2" : lvl;
-  ["vocabLvlTitle","phrasalLvlTitle","grammarLvlTitle","writingLvlTitle","speakingLvlTitle","phrasesLvlTitle"].forEach(id => {
-    const el = document.getElementById(id); if (el) el.textContent = label;
-  });
-  qIndex = 0;
-  pickNextCard(); renderQuestion(); populateWritingSelect(); renderSpeakingPhrases();
-  generateSpeaking(1); syncReadingToLevel(); renderPhrasalList(); nextPhrasalQuiz();
-  saveState();
-}
-
-document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-function switchTab(id) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
-}
-
-// Roadmap
-function renderRoadmap() {
-  document.getElementById("roadmapList").innerHTML = ROADMAP.map(r => {
-    const ok = !!state.roadmapDone[r[0]];
-    return `<label class="check-item ${ok?"done":""}"><input type="checkbox" ${ok?"checked":""} onchange="toggleRoadmap('${r[0]}')" /><div><span class="badge badge-${r[1]}">${r[1]}</span>${esc(r[2])}</div></label>`;
-  }).join("");
-  updateHeader();
-}
-function toggleRoadmap(id) { state.roadmapDone[id] = !state.roadmapDone[id]; if (state.roadmapDone[id]) { addXP(20); showToast("+20 XP"); } else saveState(); renderRoadmap(); }
-function resetProgress() {
-  if (!confirm("Сбросить весь прогресс и импортированные слова?")) return;
-  state = defaultState(); selectedLevel = "ALL"; saveState(); renderRoadmap(); setLevel("ALL"); renderEssays(); showToast("Сброшено");
-}
-
-// Vocab SRS + Bulk Import
-function getFilteredWords() {
-  const all = [...DEFAULT_WORDS, ...(state.customWords||[])];
-  return filterLvl(all, w => w.level);
-}
-function pickNextCard() {
-  const words = getFilteredWords();
-  const now = Date.now();
-  const due = words.filter(w => !state.srs[w.id] || state.srs[w.id].due <= now);
-  document.getElementById("dueCount").textContent = due.length;
-  document.getElementById("totalWordsCount").textContent = words.length;
-  const pool = due.length ? due : words;
-  currentCard = pool[Math.floor(Math.random() * pool.length)];
-  cardFlipped = false;
-  const b = document.getElementById("fcLevel");
-  const lvl = ["A2","B1","B2","C1","C2"].includes(currentCard.level) ? currentCard.level : "B1";
-  b.textContent = lvl; b.className = "badge badge-" + lvl;
-  document.getElementById("fcWord").textContent = currentCard.word;
-  document.getElementById("fcTranslation").textContent = currentCard.trans;
-  document.getElementById("fcExample").textContent = currentCard.ex || "";
-  document.getElementById("fcBack").style.display = "none";
-  document.getElementById("fcHint").textContent = "Нажми, чтобы перевернуть";
-}
-function flipCard() {
-  if (!currentCard) return;
-  cardFlipped = !cardFlipped;
-  document.getElementById("fcBack").style.display = cardFlipped ? "block" : "none";
-  document.getElementById("fcHint").textContent = cardFlipped ? "Оцени знание ниже" : "Нажми, чтобы перевернуть";
-}
-function rateCard(q) {
-  if (!currentCard) return;
-  const now = Date.now(), DAY = 86400000;
-  const prev = state.srs[currentCard.id] || { reps:0, due:0 };
-  let reps = prev.reps, due = now;
-  if (q===1){ reps=0; due=now+30000; }
-  else if (q===2){ reps=Math.max(1,reps); due=now+600000; addXP(3); }
-  else if (q===3){ reps+=1; due=now+Math.min(reps,7)*3*DAY; addXP(5); }
-  else { reps+=2; due=now+14*DAY; addXP(10); }
-  state.srs[currentCard.id] = { reps, due };
-  saveState(); pickNextCard();
-}
-function addCustomWord() {
-  const word = document.getElementById("newWord").value.trim();
-  const trans = document.getElementById("newTrans").value.trim();
-  const level = document.getElementById("newLevel").value;
-  const ex = document.getElementById("newEx").value.trim();
-  if (!word || !trans) { showToast("Введи слово и перевод"); return; }
-  state.customWords.push({ id:"u_"+Date.now(), level, word, trans, ex });
-  document.getElementById("newWord").value = ""; document.getElementById("newTrans").value = ""; document.getElementById("newEx").value = "";
-  addXP(5); showToast("Добавлено (+5 XP)"); pickNextCard();
-}
-function parseBulkLines(raw) {
-  const existing = new Set([...DEFAULT_WORDS, ...state.customWords].map(w => w.word.toLowerCase()));
-  const lines = raw.split(/\r?\n/);
-  let added = 0, skipped = 0;
-  for (let line of lines) {
-    line = line.trim(); if (!line) continue;
-    const sep = line.includes("\t") ? "\t" : (line.includes("|") ? "|" : (line.includes(";") ? ";" : ","));
-    const parts = line.split(sep).map(p => p.trim().replace(/^"|"$/g,""));
-    if (parts.length < 2) continue;
-    const word = parts[0], trans = parts[1];
-    if (!word || !trans || word.toLowerCase() === "word") continue;
-    if (existing.has(word.toLowerCase())) { skipped++; continue; }
-    const ex = parts[2] || "";
-    let lvl = (parts[3] || (selectedLevel === "ALL" ? "B1" : selectedLevel)).toUpperCase().slice(0,2);
-    if (!["A2","B1","B2","C1","C2"].includes(lvl)) lvl = "B1";
-    state.customWords.push({ id:"imp_"+Date.now()+"_"+added, level:lvl, word, trans, ex });
-    existing.add(word.toLowerCase());
-    added++;
-  }
-  saveState(); pickNextCard();
-  document.getElementById("importStatus").textContent = `Импортировано: ${added} новых слов (дублей пропущено: ${skipped}). Всего в базе: ${DEFAULT_WORDS.length + state.customWords.length}.`;
-  showToast(`+${added} слов импортировано!`);
-}
-function importFromTextarea() {
-  const txt = document.getElementById("bulkText").value.trim();
-  if (!txt) { showToast("Вставь строки для импорта"); return; }
-  parseBulkLines(txt);
-}
-function importFromFile(input) {
-  const file = input.files && input.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => parseBulkLines(String(e.target.result || ""));
-  reader.readAsText(file, "utf-8");
-}
-function clearImportedWords() {
-  if (!confirm("Удалить все добавленные и импортированные слова?")) return;
-  state.customWords = []; saveState(); pickNextCard();
-  document.getElementById("importStatus").textContent = "Импортированные слова удалены.";
-}
-
-function speakText(text) {
-  if (!text || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB";
-  u.rate = (selectedLevel==="A2"||selectedLevel==="B1") ? 0.86 : 0.94;
-  window.speechSynthesis.speak(u);
-}
-function speakWord() { if (currentCard) speakText(currentCard.word); }
-function speakExample() { if (currentCard && currentCard.ex) speakText(currentCard.ex); }
-
-// Irregular Verbs
-function renderVerbsTable() {
-  const q = (document.getElementById("verbSearch").value || "").trim().toLowerCase();
-  const rows = IRREGULAR_VERBS.filter(v => !q || v.some(cell => cell.toLowerCase().includes(q)));
-  document.getElementById("verbsTableBody").innerHTML = rows.map(v =>
-    `<tr><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td class="muted">${esc(v[3])}</td><td><button class="btn" style="padding:4px 8px;min-height:30px;" onclick="speakText('${v[0]}, ${v[1].split('/')[0]}, ${v[2].split('/')[0]}')">🔊</button></td></tr>`
-  ).join("");
-}
-function nextVerbQuiz() {
-  curVerb = IRREGULAR_VERBS[Math.floor(Math.random() * IRREGULAR_VERBS.length)];
-  document.getElementById("vqV1").textContent = curVerb[0];
-  document.getElementById("vqTrans").textContent = curVerb[3];
-  document.getElementById("vqIn2").value = ""; document.getElementById("vqIn3").value = "";
-  document.getElementById("vqResult").innerHTML = "";
-}
-function matchForm(input, target) {
-  const clean = input.trim().toLowerCase();
-  return target.toLowerCase().split("/").map(s => s.trim()).includes(clean);
-}
-function checkVerbQuiz() {
-  if (!curVerb) return;
-  const i2 = document.getElementById("vqIn2").value, i3 = document.getElementById("vqIn3").value;
-  if (!i2.trim() || !i3.trim()) { showToast("Введи обе формы (V2 и V3)"); return; }
-  verbTotal++;
-  const ok = matchForm(i2, curVerb[1]) && matchForm(i3, curVerb[2]);
-  if (ok) {
-    verbScore++; addXP(8);
-    document.getElementById("vqResult").innerHTML = `<div class="explanation" style="border-color:var(--success);background:rgba(52,211,153,.14);">✅ Верно! ${esc(curVerb[0])} — <b>${esc(curVerb[1])}</b> — <b>${esc(curVerb[2])}</b> (+8 XP)</div>`;
-  } else {
-    document.getElementById("vqResult").innerHTML = `<div class="explanation" style="border-color:var(--danger);background:rgba(248,113,113,.14);">❌ Правильно: ${esc(curVerb[0])} — <b>${esc(curVerb[1])}</b> — <b>${esc(curVerb[2])}</b></div>`;
-  }
-  document.getElementById("verbScore").textContent = verbScore;
-  document.getElementById("verbTotal").textContent = verbTotal;
-}
-function speakVerbQuiz() { if (curVerb) speakText(`${curVerb[0]}, ${curVerb[1].split('/')[0]}, ${curVerb[2].split('/')[0]}`); }
-
-// Phrasal Verbs & Collocations
-function renderPhrasalList() {
-  const q = (document.getElementById("phrasalSearch").value || "").trim().toLowerCase();
-  const base = filterLvl(PHRASAL_DATA, x => x[0]);
-  const rows = base.filter(x => !q || x[1].toLowerCase().includes(q) || x[2].toLowerCase().includes(q));
-  document.getElementById("phrasalList").innerHTML = rows.map(x => `
-    <div class="item-box">
-      <div class="item-head">
-        <div><span class="badge badge-${x[0]}">${x[0]}</span><span class="item-title">${esc(x[1])}</span></div>
-        <button class="btn" style="padding:4px 9px;min-height:30px;" onclick="speakText('${esc(x[1]).replace(/'/g,"\\'")}')">🔊</button>
+function renderPlan(el){
+  const done=state.milestones.length,pct=Math.round((done/MILESTONES.length)*100);
+  el.innerHTML=`
+    <div class="card">
+      <h2 class="card-title">Маршрут A2 → C2 + IELTS</h2>
+      <p class="muted" style="margin-top:6px;">Переключай уровень сверху — под него подстраиваются учебник, слова, Writing, Speaking и Reading.</p>
+      <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:13px;color:var(--muted);">${done} из ${MILESTONES.length} (${pct}%)</div>
+    </div>
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:12px;">Быстрый старт на сегодня</h2>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn btn-primary" onclick="switchTab('grammar')">📖 Учебник (${GRAMMAR_TEXTBOOK.length} глав)</button>
+        <button class="btn" onclick="switchTab('speaking')">🗣️ IELTS Speaking</button>
+        <button class="btn" onclick="switchTab('vocab')">🧠 Карточки SRS</button>
+        <button class="btn" onclick="switchTab('verbs')">💬 Глаголы</button>
       </div>
-      <div style="color:var(--success); font-weight:600; margin-top:4px;">${esc(x[2])}</div>
-      <div class="small" style="font-style:italic; margin-top:3px;">${esc(x[3])}</div>
-    </div>`).join("");
+      <p class="muted" style="margin:0;">Слов в словаре: <b>${getAllWords().length}</b> • Глав в учебнике: <b>${GRAMMAR_TEXTBOOK.length}</b>.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:12px;">Этапы роста</h2>
+      ${MILESTONES.map(m=>`<label class="milestone"><input type="checkbox" ${state.milestones.includes(m.id)?"checked":""} onchange="toggleMilestone(${m.id})"><div><span class="badge b-${m.lvl}" style="margin-right:6px;">${m.lvl}</span><span style="font-size:14px;">${m.text}</span></div></label>`).join("")}
+    </div>`;
 }
-function nextPhrasalQuiz() {
-  const pool = filterLvl(PHRASAL_DATA, x => x[0]);
-  phQ = pool[Math.floor(Math.random() * pool.length)];
-  const distractors = PHRASAL_DATA.filter(x => x[1] !== phQ[1]).sort(() => Math.random() - 0.5).slice(0, 3);
-  const opts = [phQ, ...distractors].sort(() => Math.random() - 0.5);
-  const b = document.getElementById("phQLvl"); b.textContent = phQ[0]; b.className = "badge badge-" + phQ[0];
-  document.getElementById("phQText").textContent = `Что означает «${phQ[1]}»?`;
-  document.getElementById("phQExp").innerHTML = "";
-  document.getElementById("phQOpts").innerHTML = opts.map(o =>
-    `<button class="quiz-option" onclick="answerPhrasalQuiz(this, ${o[1]===phQ[1]})">${esc(o[2])}</button>`
-  ).join("");
-}
-function answerPhrasalQuiz(btn, ok) {
-  document.querySelectorAll("#phQOpts .quiz-option").forEach(b => b.disabled = true);
-  phTotal++;
-  if (ok) { btn.classList.add("correct"); phScore++; addXP(6); } else btn.classList.add("wrong");
-  document.getElementById("phScore").textContent = phScore;
-  document.getElementById("phTotal").textContent = phTotal;
-  document.getElementById("phQExp").innerHTML = `<div class="explanation"><b>${esc(phQ[1])}</b> = ${esc(phQ[2])}<br><i>${esc(phQ[3])}</i></div>`;
-}
+window.toggleMilestone=id=>{if(state.milestones.includes(id))state.milestones=state.milestones.filter(x=>x!==id);else{state.milestones.push(id);addXP(15);showToast("+15 XP!");}saveState();render();};
 
-// Slang
-function renderSlangList() {
-  const q = (document.getElementById("slangSearch").value || "").trim().toLowerCase();
-  const rows = SLANG_DATA.filter(x => !q || x[1].toLowerCase().includes(q) || x[2].toLowerCase().includes(q) || x[0].toLowerCase().includes(q));
-  document.getElementById("slangList").innerHTML = rows.map(x => `
-    <div class="item-box">
-      <div class="item-head">
-        <div><span class="badge badge-${x[0]}">${x[0]}</span><span class="item-title">${esc(x[1])}</span></div>
-        <button class="btn" style="padding:4px 9px;min-height:30px;" onclick="speakText('${esc(x[3]).replace(/'/g,"\\'")}')">🔊</button>
+function renderVocab(el){
+  const words=getFilteredWords();if(state.srsIndex>=words.length)state.srsIndex=0;
+  const card=words[state.srsIndex],lvlTitle=state.level==="ALL"?"Все":state.level;
+  el.innerHTML=`
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Словарь SRS (${lvlTitle})</h2><span class="pill-counter">К повтору: ${state.srsIndex+1} / ${words.length}</span></div>
+      <p class="muted">Нажми на карточку, чтобы увидеть перевод и пример.</p>
+      <div class="flashcard" onclick="flipCard()">
+        <span class="badge b-${card.lvl}">${card.lvl}</span>
+        <div class="flash-word">${esc(card.word)}</div>
+        ${state.srsFlipped?`<div class="flash-trans">${esc(card.trans)}</div><div class="flash-ex">${esc(card.ex)}</div>`:`<div class="flash-hint">Нажми, чтобы перевернуть</div>`}
       </div>
-      <div style="color:var(--warning); font-weight:600; margin-top:4px;">${esc(x[2])}</div>
-      <div class="small" style="font-style:italic; margin-top:3px;">${esc(x[3])}</div>
-    </div>`).join("");
+      <div class="btn-row" style="justify-content:center;margin-bottom:12px;">
+        <button class="btn btn-sm" data-say="${esc(card.word)}" onclick="speak(this.dataset.say)">🔊 Слово</button>
+        <button class="btn btn-sm" data-say="${esc(card.ex||card.word)}" onclick="speak(this.dataset.say)">🔊 Пример</button>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn btn-red" onclick="rateCard(0)">Снова</button>
+        <button class="btn btn-amber" onclick="rateCard(3)">Сложно</button>
+        <button class="btn btn-know" onclick="rateCard(7)">Знаю</button>
+        <button class="btn btn-perfect" onclick="rateCard(12)">Идеально</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:12px;">Добавить 1 слово</h2>
+      <span class="field-label">Слово (EN)</span><input class="input" id="addWordEn" placeholder="reliable">
+      <span class="field-label">Перевод (RU)</span><input class="input" id="addWordRu" placeholder="надёжный">
+      <span class="field-label">Уровень</span><select id="addWordLvl"><option value="A2">A2</option><option value="B1">B1</option><option value="B2" selected>B2</option><option value="C1">C1</option><option value="C2">C2</option></select>
+      <span class="field-label">Пример (EN)</span><input class="input" id="addWordEx" placeholder="The metro is fast and reliable.">
+      <button class="btn btn-primary" onclick="addOneWord()">Добавить</button>
+    </div>
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:6px;">📦 Массовый импорт</h2>
+      <p class="muted">Формат: <b>word | перевод | пример | уровень</b>.</p>
+      <input type="file" id="csvFile" accept=".csv,.txt" class="input" onchange="handleFileUpload(event)">
+      <textarea id="bulkText" rows="3" placeholder="apple | яблоко | I eat an apple daily. | A2"></textarea>
+      <button class="btn btn-green" onclick="importBulkText()">Импортировать строки</button>
+    </div>`;
 }
+window.flipCard=()=>{state.srsFlipped=!state.srsFlipped;render();};
+window.rateCard=xp=>{if(xp>0)addXP(xp);state.srsIndex=(state.srsIndex+1)%getFilteredWords().length;state.srsFlipped=false;saveState();render();};
+window.addOneWord=()=>{const w=document.getElementById("addWordEn").value.trim(),t=document.getElementById("addWordRu").value.trim(),l=document.getElementById("addWordLvl").value,e=document.getElementById("addWordEx").value.trim();if(!w||!t)return showToast("Введи слово и перевод");state.customWords.push({word:w,trans:t,lvl:l,ex:e});addXP(5);saveState();showToast(`Добавлено: ${w}`);render();};
+window.handleFileUpload=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{document.getElementById("bulkText").value=ev.target.result;};r.readAsText(f);};
+window.importBulkText=()=>{const raw=document.getElementById("bulkText").value.trim();if(!raw)return showToast("Вставь строки");let c=0;raw.split(/\r?\n/).forEach(l=>{const p=l.split(/[|;\t,]/).map(s=>s.trim());if(p.length>=2&&p[0]&&p[1]){const lv=["A2","B1","B2","C1","C2"].includes((p[3]||"").toUpperCase())?p[3].toUpperCase():"B1";state.customWords.push({word:p[0],trans:p[1],ex:p[2]||"",lvl:lv});c++;}});saveState();showToast(`Импортировано: ${c}`);render();};
 
-// Grammar
-function renderQuestion() {
-  const list = filterLvl(QUIZ_QUESTIONS, x => x.level);
-  if (qIndex >= list.length) qIndex = 0;
-  const q = list[qIndex];
-  const lb = document.getElementById("qLevelBadge"); lb.textContent = q.level; lb.className = "badge badge-" + q.level;
-  document.getElementById("qTopic").textContent = q.topic;
-  document.getElementById("qProgress").textContent = ` ${qIndex+1}/${list.length}`;
-  document.getElementById("qText").textContent = q.q;
-  document.getElementById("qExplanation").innerHTML = "";
-  document.getElementById("qOptions").innerHTML = q.options.map((o,i) => `<button class="quiz-option" onclick="selectAnswer(${i},this)">${esc(o)}</button>`).join("");
+function renderVerbs(el){
+  const s3=`${currentVerb[0]}, ${currentVerb[1].split('/')[0]}, ${currentVerb[2].split('/')[0]}`;
+  el.innerHTML=`
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Тренажёр глаголов (V1–V2–V3)</h2><span class="pill-counter">Счёт: ${state.verbScore.right} / ${state.verbScore.total}</span></div>
+      <div style="margin:10px 0 14px;"><div style="font-size:26px;font-weight:800;">${currentVerb[0]}</div><div style="font-size:14px;color:var(--muted);">${currentVerb[3]}</div></div>
+      <span class="field-label">V2 (Past Simple)</span><input class="input" id="v2In" placeholder="например: began" autocomplete="off">
+      <span class="field-label">V3 (Past Participle)</span><input class="input" id="v3In" placeholder="например: begun" autocomplete="off">
+      <div id="verbFeedback" style="font-size:13px;margin-bottom:10px;"></div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="checkVerb()">Проверить</button><button class="btn" onclick="nextVerb()">Другой →</button><button class="btn" data-say="${esc(s3)}" onclick="speak(this.dataset.say)">🔊 3 формы</button></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:10px;">Все 102 неправильных глагола</h2>
+      <input class="input" id="verbSearch" placeholder="Поиск..." oninput="filterVerbs()">
+      <div class="table-wrap"><table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th><th></th></tr></thead><tbody id="verbTableBody"></tbody></table></div>
+    </div>`;
+  filterVerbs();
 }
-function selectAnswer(i, btn) {
-  const q = filterLvl(QUIZ_QUESTIONS, x => x.level)[qIndex];
-  const btns = document.querySelectorAll("#qOptions .quiz-option"); btns.forEach(b => b.disabled = true);
-  quizAnswered++;
-  if (i === q.answer) { btn.classList.add("correct"); quizScore++; addXP(8); } else { btn.classList.add("wrong"); btns[q.answer].classList.add("correct"); }
-  document.getElementById("quizScore").textContent = quizScore;
-  document.getElementById("quizAnswered").textContent = quizAnswered;
-  document.getElementById("qExplanation").innerHTML = `<div class="explanation">${esc(q.exp)}</div>`;
-}
-function nextQuestion() { qIndex = (qIndex + 1) % filterLvl(QUIZ_QUESTIONS, x => x.level).length; renderQuestion(); }
-function resetQuiz() { qIndex=0; quizScore=0; quizAnswered=0; document.getElementById("quizScore").textContent="0"; document.getElementById("quizAnswered").textContent="0"; renderQuestion(); }
+window.checkVerb=()=>{const v2=document.getElementById("v2In").value.trim().toLowerCase(),v3=document.getElementById("v3In").value.trim().toLowerCase(),ok=currentVerb[1].toLowerCase().split("/").includes(v2)&&currentVerb[2].toLowerCase().split("/").includes(v3);state.verbScore.total++;const fb=document.getElementById("verbFeedback");if(ok){state.verbScore.right++;addXP(10);fb.innerHTML=`<span style="color:#34d399;font-weight:700;">✅ Верно! (+10 XP)</span>`;}else{saveState();fb.innerHTML=`<span style="color:#f87171;font-weight:700;">❌ Правильно: ${currentVerb[1]} / ${currentVerb[2]}</span>`;}};
+window.nextVerb=()=>{currentVerb=IRREGULAR_VERBS[Math.floor(Math.random()*IRREGULAR_VERBS.length)];render();};
+window.filterVerbs=()=>{const q=(document.getElementById("verbSearch")?.value||"").toLowerCase();document.getElementById("verbTableBody").innerHTML=IRREGULAR_VERBS.filter(v=>v.some(c=>c.toLowerCase().includes(q))).map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td style="color:#cbd5e1;">${v[3]}</td><td><button class="btn btn-sm" data-say="${esc(v[0]+', '+v[1].split('/')[0]+', '+v[2].split('/')[0])}" onclick="speak(this.dataset.say)">🔊</button></td></tr>`).join("");};
 
-// Writing
-function populateWritingSelect() {
-  const list = filterLvl(WRITING_PROMPTS, x => x.level);
-  document.getElementById("writingSelect").innerHTML = list.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join("");
-  loadWritingPrompt();
+function pickPhrasalQuiz(){const p=state.level==="ALL"?PHRASALS:PHRASALS.filter(x=>x.lvl===state.level),l=p.length?p:PHRASALS,t=l[Math.floor(Math.random()*l.length)],o=PHRASALS.filter(x=>x.p!==t.p).sort(()=>Math.random()-.5).slice(0,3);currentPhrasalQuiz={target:t,opts:[t,...o].sort(()=>Math.random()-.5),answered:false};}
+function renderPhrasal(el){
+  if(!currentPhrasalQuiz)pickPhrasalQuiz();const q=currentPhrasalQuiz;
+  el.innerHTML=`
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Фразовые глаголы</h2><span class="pill-counter">Верно: ${state.phrasalScore.right} / ${state.phrasalScore.total}</span></div>
+      <span class="badge b-${q.target.lvl}">${q.target.lvl}</span>
+      <div style="font-size:17px;font-weight:700;margin:8px 0 12px;">Что означает «${esc(q.target.p)}»?</div>
+      ${q.opts.map(o=>`<button class="quiz-opt" onclick="answerPhrasal(this,${o.p===q.target.p})">${esc(o.tr)}</button>`).join("")}
+      <button class="btn btn-primary" style="margin-top:6px;" onclick="nextPhrasal()">Следующий →</button>
+    </div>
+    <div class="card"><h2 class="card-title" style="margin-bottom:10px;">Справочник</h2><input class="input" id="phrasalSearch" placeholder="Поиск..." oninput="filterPhrasal()"><div id="phrasalList"></div></div>`;
+  filterPhrasal();
 }
-function getSelectedWriting() { return WRITING_PROMPTS.find(p => p.id === document.getElementById("writingSelect").value) || WRITING_PROMPTS[0]; }
-function loadWritingPrompt() {
-  const p = getSelectedWriting();
-  document.getElementById("writingPromptBox").innerHTML = `<span class="badge badge-${p.level}">${p.level}</span><b>${esc(p.type)}</b><div style="margin-top:6px;">${esc(p.text).replace(/\n/g,"<br>")}</div>`;
-  document.getElementById("wordGoal").textContent = `/ ${p.goal} min`;
-  document.getElementById("writingChecklist").innerHTML = (WRITING_CHECKS[p.level]||WRITING_CHECKS.C1).map(c => `<label class="check-item"><input type="checkbox" /><span>${esc(c)}</span></label>`).join("");
-  stopWritingTimer(); writingSeconds = p.mins*60; renderWritingTimer(); updateWordCount();
-}
-function updateWordCount() {
-  const t = document.getElementById("essayInput").value.trim(), c = t ? t.split(/\s+/).length : 0;
-  const el = document.getElementById("wordCount"); el.textContent = c; el.style.color = c >= getSelectedWriting().goal ? "var(--success)" : "var(--accent)";
-}
-function renderWritingTimer() { document.getElementById("writingTimer").textContent = `${String(Math.floor(writingSeconds/60)).padStart(2,"0")}:${String(writingSeconds%60).padStart(2,"0")}`; }
-function stopWritingTimer() { if (writingTimerId) { clearInterval(writingTimerId); writingTimerId=null; } document.getElementById("writingTimerBtn").textContent="Старт"; }
-function toggleWritingTimer() {
-  if (writingTimerId) { stopWritingTimer(); return; }
-  document.getElementById("writingTimerBtn").textContent = "Пауза";
-  writingTimerId = setInterval(() => { if (writingSeconds>0){writingSeconds--;renderWritingTimer();} else {stopWritingTimer();showToast("Время вышло!");} }, 1000);
-}
-function resetWritingTimer() { stopWritingTimer(); writingSeconds = getSelectedWriting().mins*60; renderWritingTimer(); }
-function saveEssay() {
-  const text = document.getElementById("essayInput").value.trim(); if (!text) { showToast("Пусто"); return; }
-  const p = getSelectedWriting();
-  state.essays.unshift({id:Date.now(),title:p.title,date:new Date().toLocaleDateString("ru-RU"),words:text.split(/\s+/).length,text});
-  if (state.essays.length>10) state.essays=state.essays.slice(0,10);
-  addXP(25); renderEssays(); showToast("Сохранено (+25 XP)");
-}
-function renderEssays() {
-  const el = document.getElementById("savedEssaysList");
-  if (!state.essays.length) { el.innerHTML = `<p class="small">Черновиков пока нет.</p>`; return; }
-  el.innerHTML = `<h3>Черновики</h3>` + state.essays.map(e => `<div class="saved-essay"><b>${esc(e.title)}</b> <span class="small">(${e.words} слов, ${esc(e.date)})</span><div class="btn-row"><button class="btn" onclick="loadEssay(${e.id})">Открыть</button><button class="btn btn-danger" onclick="deleteEssay(${e.id})">Удалить</button></div></div>`).join("");
-}
-function loadEssay(id) { const f=state.essays.find(e=>e.id===id); if(f){document.getElementById("essayInput").value=f.text;updateWordCount();} }
-function deleteEssay(id) { state.essays=state.essays.filter(e=>e.id!==id); saveState(); renderEssays(); }
-function copyForAI() {
-  const p = getSelectedWriting(), text = document.getElementById("essayInput").value.trim();
-  if (!text) { showToast("Пусто"); return; }
-  const bundle = `Проверь ответ уровня ${p.level} (${p.type}). Разбери ошибки, поставь CEFR / IELTS Band и дай улучшенный вариант на 1 уровень выше.\n\nЗадание:\n${p.text}\n\nОтвет:\n${text}`;
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bundle).then(()=>showToast("Скопировано!")).catch(()=>fallbackCopy(bundle));
-  else fallbackCopy(bundle);
-}
-function fallbackCopy(t) { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");showToast("Скопировано!");}catch{} document.body.removeChild(ta); }
+window.answerPhrasal=(b,ok)=>{if(currentPhrasalQuiz.answered)return;currentPhrasalQuiz.answered=true;state.phrasalScore.total++;if(ok){b.classList.add("correct");state.phrasalScore.right++;addXP(8);}else{b.classList.add("wrong");saveState();}};
+window.nextPhrasal=()=>{pickPhrasalQuiz();render();};
+window.filterPhrasal=()=>{const q=(document.getElementById("phrasalSearch")?.value||"").toLowerCase(),l=PHRASALS.filter(p=>(state.level==="ALL"||p.lvl===state.level)&&(p.p.toLowerCase().includes(q)||p.tr.toLowerCase().includes(q)));document.getElementById("phrasalList").innerHTML=l.map(p=>`<div class="list-item"><div><div><span class="badge b-${p.lvl}">${p.lvl}</span> <b>${esc(p.p)}</b></div><div style="color:#34d399;font-size:14px;font-weight:600;margin:3px 0;">${esc(p.tr)}</div><div style="color:var(--muted);font-size:13px;font-style:italic;">${esc(p.ex)}</div></div><button class="btn btn-sm" data-say="${esc(p.p+'. '+p.ex)}" onclick="speak(this.dataset.say)">🔊</button></div>`).join("")||`<p class="muted">Нет фраз для ${state.level}.</p>`;};
 
-// Speaking
-function generateSpeaking(part) {
-  const list = filterLvl(SPEAKING_PROMPTS[part], x => x.level);
-  const p = list[Math.floor(Math.random()*list.length)];
-  currentSpeakingText = p.q;
-  document.getElementById("speakingPromptBox").innerHTML = `<span class="badge badge-${p.level}">${p.level}</span><span class="badge badge-ielts">Part ${part}</span><div style="margin-top:6px;">${esc(p.q).replace(/\n/g,"<br>")}</div>`;
+function renderSlang(el){
+  el.innerHTML=`<div class="card"><h2 class="card-title" style="margin-bottom:10px;">Живой сленг (UK & US)</h2><div class="warn-box">⚠️ <b>Для IELTS:</b> сленг помогает в Listening, но <b>не используй</b> его в академическом IELTS Writing!</div><input class="input" id="slangSearch" placeholder="Поиск..." oninput="filterSlang()"><div id="slangList"></div></div>`;
+  filterSlang();
 }
-function renderSpeakingPhrases() {
-  const list = selectedLevel==="ALL" ? [...SPEAKING_PHRASES.A2.slice(0,1),...SPEAKING_PHRASES.B1.slice(0,2),...SPEAKING_PHRASES.B2.slice(0,2),...SPEAKING_PHRASES.C1.slice(0,2),...SPEAKING_PHRASES.C2.slice(0,1)] : (SPEAKING_PHRASES[selectedLevel]||SPEAKING_PHRASES.B1);
-  document.getElementById("speakingPhrasesBox").innerHTML = list.map(ph => `<div class="phrase-chip">${esc(ph)}</div>`).join("");
-}
-function stopSpeakingTimer() { if(speakingTimerId){clearInterval(speakingTimerId);speakingTimerId=null;} document.getElementById("speakingPhase").textContent="Остановлен"; }
-function startSpeakingCue() {
-  stopSpeakingTimer(); let prep=true, sec=60;
-  document.getElementById("speakingPhase").textContent="Подготовка (1 мин)"; renderSpeakTimer(sec);
-  speakingTimerId = setInterval(() => {
-    sec--;
-    if (sec<=0) {
-      if (prep) { prep=false; sec=120; document.getElementById("speakingPhase").textContent="🎙️ Говори (2 мин)!"; showToast("Говори!"); }
-      else { stopSpeakingTimer(); addXP(15); showToast("+15 XP!"); }
-    } else renderSpeakTimer(sec);
-  }, 1000);
-}
-function renderSpeakTimer(s) { document.getElementById("speakingTimer").textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+window.filterSlang=()=>{const q=(document.getElementById("slangSearch")?.value||"").toLowerCase();document.getElementById("slangList").innerHTML=SLANG.filter(s=>s.s.toLowerCase().includes(q)||s.tr.toLowerCase().includes(q)).map(s=>`<div class="list-item"><div><div><span class="badge b-${s.r}">${s.r}</span> <b>${esc(s.s)}</b></div><div style="color:#fbbf24;font-size:14px;font-weight:600;margin:3px 0;">${esc(s.tr)}</div><div style="color:var(--muted);font-size:13px;font-style:italic;">${esc(s.ex)}</div></div><button class="btn btn-sm" data-say="${esc(s.s+'. '+s.ex)}" onclick="speak(this.dataset.say)">🔊</button></div>`).join("");};
 
-// Reading
-function initReadingSelect() {
-  document.getElementById("readingSelect").innerHTML = READING_PASSAGES.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join("");
-  syncReadingToLevel();
+function renderGrammar(el){
+  const lvl=getEffectiveLevel(),chaps=state.level==="ALL"?GRAMMAR_TEXTBOOK:GRAMMAR_TEXTBOOK.filter(r=>r.lvl===state.level);
+  el.innerHTML=`
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">📖 Учебник грамматики (${state.level==="ALL"?"A2 → C2":state.level})</h2><span class="pill-counter">${chaps.length} глав</span></div>
+      <p class="muted">Все правила английского языка с формулами, частыми ошибками и озвученными примерами. Переключай уровень сверху.</p>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn btn-sm ${grammarShowTenses?'btn-primary':''}" onclick="toggleTensesTable()">📊 Таблица 12 времён</button>
+        <button class="btn btn-sm ${grammarShowQuiz?'btn-primary':''}" onclick="toggleGrammarQuiz()">📝 ${grammarShowQuiz?"Скрыть мини-тест":"Мини-тест ("+lvl+")"}</button>
+      </div>
+      ${grammarShowTenses?`<div class="table-wrap" style="background:var(--card-inner);border:1px solid var(--border-light);border-radius:12px;padding:10px;margin-bottom:12px;"><div style="font-size:13px;font-weight:700;margin-bottom:6px;color:#93c5fd;">Шпаргалка: 12 времён</div><table><thead><tr><th>Аспект</th><th>Present</th><th>Past</th><th>Future</th></tr></thead><tbody>${TENSES_TABLE.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>`:""}
+      ${grammarShowQuiz?renderGrammarQuizCard(lvl):""}
+      <input class="input" id="grammarSearch" placeholder="Поиск по учебнику (Passive, артикли, wish, инверсия...)" oninput="filterTextbook()">
+      <div class="toc-wrap" id="textbookToc"></div>
+      <div id="textbookBody"></div>
+    </div>`;
+  filterTextbook();
 }
-function syncReadingToLevel() {
-  if (selectedLevel !== "ALL") { const m = READING_PASSAGES.find(p => p.level === selectedLevel); if (m) document.getElementById("readingSelect").value = m.id; }
-  renderReading();
+function renderGrammarQuizCard(lvl){
+  const bank=GRAMMAR_QUIZ[lvl];if(state.grammarIdx>=bank.length)state.grammarIdx=0;const item=bank[state.grammarIdx];
+  return `<div style="background:#090f1d;border:1px solid var(--primary);border-radius:14px;padding:14px;margin-bottom:14px;"><div class="card-header"><span style="font-weight:700;font-size:14px;">📝 Проверка (${lvl})</span><span class="pill-counter">${state.grammarScore.right} / ${state.grammarScore.total}</span></div><div style="margin:6px 0 10px;font-size:12px;color:var(--muted);">${esc(item.topic)} (${state.grammarIdx+1}/${bank.length})</div><div style="font-size:15px;font-weight:700;margin-bottom:10px;">${esc(item.q)}</div><div id="grammarOpts">${item.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerGrammar(this,${i===item.a},${item.a})">${esc(o)}</button>`).join("")}</div><div class="btn-row" style="margin-top:6px;"><button class="btn btn-sm btn-primary" onclick="nextGrammar()">Следующий →</button><button class="btn btn-sm" onclick="resetGrammar()">Сброс</button></div></div>`;
 }
-function renderReading() {
-  const id = document.getElementById("readingSelect").value;
-  const p = READING_PASSAGES.find(x => x.id === id) || READING_PASSAGES[0];
-  document.getElementById("readingPassageBox").innerHTML = `<p><span class="badge badge-${p.level}">${p.level}</span><b>${esc(p.title)}</b></p>` + p.p.map(t => `<p>${esc(t)}</p>`).join("");
-  document.getElementById("readingQuestions").innerHTML = p.q.map((item,qi) => `<div style="margin-bottom:13px;"><p style="font-weight:600;margin-bottom:6px;">${esc(item.q)}</p><div id="rq-${qi}">${item.o.map((o,oi)=>`<button class="quiz-option" onclick="ansRead('${p.id}',${qi},${oi},this)">${esc(o)}</button>`).join("")}</div><div id="rqe-${qi}"></div></div>`).join("");
-}
-function ansRead(pid, qi, oi, btn) {
-  const item = READING_PASSAGES.find(x => x.id === pid).q[qi];
-  document.querySelectorAll(`#rq-${qi} .quiz-option`).forEach(b => b.disabled = true);
-  if (oi === item.a) { btn.classList.add("correct"); addXP(10); } else { btn.classList.add("wrong"); }
-  document.getElementById(`rqe-${qi}`).innerHTML = `<div class="explanation">${esc(item.e)}</div>`;
-}
+window.toggleTensesTable=()=>{grammarShowTenses=!grammarShowTenses;render();};
+window.toggleGrammarQuiz=()=>{grammarShowQuiz=!grammarShowQuiz;grammarAnswered=false;render();};
+window.filterTextbook=()=>{
+  const q=(document.getElementById("grammarSearch")?.value||"").toLowerCase();
+  const list=GRAMMAR_TEXTBOOK.filter(r=>(state.level==="ALL"||r.lvl===state.level)&&(r.title.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q)||r.formula.toLowerCase().includes(q)||r.unit.toLowerCase().includes(q)));
+  const toc=document.getElementById("textbookToc"),body=document.getElementById("textbookBody");if(!toc||!body)return;
+  toc.innerHTML=list.map((r,i)=>`<a class="toc-chip" href="#chap_${i}">${r.lvl} • ${esc(r.unit)}</a>`).join("");
+  body.innerHTML=list.map((r,i)=>`<div class="chapter-card" id="chap_${i}"><div class="chapter-head"><div><div class="chapter-num">${esc(r.unit)} • Уровень ${r.lvl}</div><h3 class="chapter-title">${esc(r.title)}</h3></div><span class="badge b-${r.lvl}">${r.lvl}</span></div><div class="rule-formula">${esc(r.formula)}</div><div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">${esc(r.desc)}</div>${r.mistake?`<div class="rule-mistake"><b>Частая ошибка:</b> ${esc(r.mistake)}</div>`:""}<div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:8px;">Примеры:</div>${r.ex.map(t=>`<div class="rule-ex"><span style="font-style:italic;color:#f1f5f9;">${esc(t)}</span><button class="btn btn-sm" data-say="${esc(t)}" onclick="speak(this.dataset.say)">🔊</button></div>`).join("")}</div>`).join("")||`<p class="muted">Главы не найдены.</p>`;
+};
+window.answerGrammar=(b,ok,ri)=>{if(grammarAnswered)return;grammarAnswered=true;state.grammarScore.total++;const btns=document.querySelectorAll("#grammarOpts .quiz-opt");if(ok){b.classList.add("correct");state.grammarScore.right++;addXP(10);}else{b.classList.add("wrong");btns[ri].classList.add("correct");saveState();}};
+window.nextGrammar=()=>{grammarAnswered=false;state.grammarIdx=(state.grammarIdx+1)%GRAMMAR_QUIZ[getEffectiveLevel()].length;saveState();render();};
+window.resetGrammar=()=>{grammarAnswered=false;state.grammarScore={right:0,total:0};state.grammarIdx=0;saveState();render();};
 
-// Boot
-renderRoadmap(); renderVerbsTable(); nextVerbQuiz(); renderSlangList(); initReadingSelect(); renderEssays(); setLevel(selectedLevel);
+function renderWriting(el){
+  const lvl=getEffectiveLevel(),t=WRITING_TASKS[lvl],m=String(Math.floor(writingSeconds/60)).padStart(2,"0"),s=String(writingSeconds%60).padStart(2,"0");
+  el.innerHTML=`
+    <div class="card"><h2 class="card-title" style="margin-bottom:10px;">Writing Lab (${lvl})</h2><div style="background:var(--card-inner);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${esc(t.title)}</div><div style="margin-bottom:6px;"><span class="badge b-${lvl}">${lvl}</span> <b>${esc(t.type)}</b></div><div style="font-size:14px;color:#e2e8f0;">${esc(t.prompt)}</div></div><div style="display:flex;align-items:center;justify-content:space-between;"><div class="timer-big" id="wTimerDisplay">${m}:${s}</div><div class="btn-row"><button class="btn btn-primary" onclick="startWritingTimer()">Старт</button><button class="btn" onclick="resetWritingTimer()">Сброс</button></div></div></div>
+    <div class="card"><h2 class="card-title" style="margin-bottom:10px;">Чеклист</h2>${t.checks.map(c=>`<label class="milestone" style="padding:8px 10px;"><input type="checkbox"><span style="font-size:13px;">${esc(c)}</span></label>`).join("")}</div>
+    <div class="card"><div class="card-header"><h2 class="card-title">Твой текст</h2><span class="pill-counter" id="wordCountBadge">Слов: 0 / ${t.min} min</span></div><textarea id="writingArea" rows="6" placeholder="Start writing here..." oninput="updateWordCount(${t.min})"></textarea><div class="btn-row" style="margin-bottom:10px;"><button class="btn btn-primary" onclick="saveDraft('${lvl}')">💾 Сохранить</button><button class="btn btn-know" onclick="copyForAI('${lvl}')">📋 Для проверки ИИ</button><button class="btn" onclick="document.getElementById('writingArea').value='';updateWordCount(${t.min})">Очистить</button></div><div style="font-size:13px;color:var(--muted);">${state.drafts.length?state.drafts.map(d=>`<div class="list-item"><span><b>[${d.lvl}]</b> ${esc(d.text.slice(0,65))}...</span><span style="font-size:11px;">${d.words} сл.</span></div>`).join(""):"Черновиков пока нет."}</div></div>`;
+}
+window.updateWordCount=min=>{const x=document.getElementById("writingArea").value.trim(),c=x?x.split(/\s+/).length:0,b=document.getElementById("wordCountBadge");b.textContent=`Слов: ${c} / ${min} min`;b.style.color=c>=min?"#34d399":"#cbd5e1";};
+window.startWritingTimer=()=>{clearInterval(writingTimer);writingTimer=setInterval(()=>{if(writingSeconds>0)writingSeconds--;const d=document.getElementById("wTimerDisplay");if(d)d.textContent=`${String(Math.floor(writingSeconds/60)).padStart(2,"0")}:${String(writingSeconds%60).padStart(2,"0")}`;},1000);};
+window.resetWritingTimer=()=>{clearInterval(writingTimer);writingSeconds=900;const d=document.getElementById("wTimerDisplay");if(d)d.textContent="15:00";};
+window.saveDraft=lvl=>{const t=document.getElementById("writingArea").value.trim();if(!t)return showToast("Напиши текст");state.drafts.unshift({lvl,text:t,words:t.split(/\s+/).length});addXP(20);saveState();showToast("Сохранено (+20 XP)");render();};
+window.copyForAI=lvl=>{const t=document.getElementById("writingArea").value.trim();if(!t)return showToast("Напиши текст");navigator.clipboard?.writeText(`Проверь мой текст уровня ${lvl} по критериям IELTS. Оцени балл и исправь ошибки:\n\nЗадание: ${WRITING_TASKS[lvl].prompt}\n\nМой текст:\n${t}`);showToast("Скопировано в буфер!");};
+
+function renderSpeaking(el){
+  const lvl=getEffectiveLevel(),d=SPEAKING_DATA[lvl],pl=state.speakingPart==="p1"?"Part 1 (Interview)":state.speakingPart==="p2"?"Part 2 (Cue Card)":"Part 3 (Discussion)",q=d[state.speakingPart];
+  const m=String(Math.floor(speakingSeconds/60)).padStart(2,"0"),s=String(speakingSeconds%60).padStart(2,"0");
+  const pt=speakingPhase==="prep"?"⏳ Подготовка (делай заметки)":speakingPhase==="speak"?"🎙️ Идёт время ответа!":"Таймер экзамена";
+  const wc=speakTranscriptText.trim()?speakTranscriptText.trim().split(/\s+/).length:0,wpm=speakElapsedSec>=5?Math.round((wc/speakElapsedSec)*60):0;
+  el.innerHTML=`
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:10px;">IELTS Speaking Simulator (${lvl})</h2>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn btn-sm ${state.speakingPart==='p1'?'btn-primary':''}" onclick="setSpeakPart('p1')">Part 1</button>
+        <button class="btn btn-sm ${state.speakingPart==='p2'?'btn-primary':''}" onclick="setSpeakPart('p2')">Part 2</button>
+        <button class="btn btn-sm ${state.speakingPart==='p3'?'btn-primary':''}" onclick="setSpeakPart('p3')">Part 3</button>
+      </div>
+      <div style="background:var(--card-inner);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;"><div style="margin-bottom:6px;"><span class="badge b-${lvl}">${lvl}</span> <span class="badge b-B1">${pl}</span></div><div style="font-size:15px;font-weight:600;">${esc(q)}</div></div>
+      <div style="font-size:12px;color:${speakingPhase==='prep'?'#fbbf24':speakingPhase==='speak'?'#34d399':'var(--muted)'};font-weight:700;">${pt}</div>
+      <div class="timer-big" id="sTimerDisplay" style="margin-bottom:10px;">${m}:${s}</div>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn" data-say="${esc(q)}" onclick="speak(this.dataset.say)">🔊 Вопрос</button>
+        <button class="btn btn-green" onclick="startIeltsPrepAndSpeak()">▶ 1+2 мин (IELTS)</button>
+        <button class="btn" onclick="startSpeakTimer(120,'speak')">▶ 2 мин</button>
+        <button class="btn" onclick="stopSpeakTimer()">Стоп</button>
+      </div>
+      ${state.speakingPart==="p2"?`<span class="field-label">📝 Заметки для подготовки (1 минута)</span><textarea rows="2" placeholder="Ключевые слова..." oninput="speakNotesText=this.value">${esc(speakNotesText)}</textarea>`:""}
+    </div>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">🎙️ Твой устный ответ</h2><span class="pill-counter" id="micStatus">${isListening?"🔴 Слушаю...":"Готов"}</span></div>
+      <p class="muted">Говори по-английски — речь превратится в текст с подсчётом темпа (цель IELTS: 110–140 слов/мин).</p>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn ${isListening?'btn-red-solid':'btn-primary'}" id="micToggleBtn" onclick="toggleMic()">${isListening?"⏹️ Остановить запись":"🎙️ Начать говорить (EN)"}</button>
+        <button class="btn" onclick="clearSpeakTranscript()">Очистить</button>
+      </div>
+      <textarea id="speakTranscript" rows="5" placeholder="Здесь появится твоя речь в реальном времени..." oninput="onManualSpeakEdit(this.value)">${esc(speakTranscriptText)}</textarea>
+      <div class="metrics-grid">
+        <div class="metric-box"><div class="metric-val" id="mWords">${wc}</div><div class="metric-lbl">Слов сказано</div></div>
+        <div class="metric-box"><div class="metric-val" id="mTime">${speakElapsedSec}с</div><div class="metric-lbl">Время речи</div></div>
+        <div class="metric-box"><div class="metric-val" id="mWpm">${wpm}</div><div class="metric-lbl">Слов / мин</div></div>
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-sm" onclick="speakBackTranscript()">🔊 Прослушать</button>
+        <button class="btn btn-sm btn-primary" onclick="saveSpeakingAnswer('${lvl}')">💾 Сохранить (+15 XP)</button>
+        <button class="btn btn-sm btn-know" onclick="copySpeakForAI('${lvl}')">📋 Оценка ИИ (Band)</button>
+      </div>
+      ${state.speakingSaved.length?`<div style="margin-top:12px;font-size:13px;color:var(--muted);"><b>Последние ответы:</b>${state.speakingSaved.slice(0,3).map(x=>`<div class="list-item" style="margin-top:6px;"><span><b>[${x.lvl} ${x.part}]</b> ${esc(x.text.slice(0,60))}...</span><span style="font-size:11px;">${x.words} сл.</span></div>`).join("")}</div>`:""}
+    </div>
+    <div class="card"><h2 class="card-title" style="margin-bottom:10px;">Полезные фразы (${lvl})</h2><div class="btn-row">${d.phrases.map(p=>`<button class="btn btn-sm" data-say="${esc(p)}" onclick="speak(this.dataset.say)">${esc(p)}</button>`).join("")}</div></div>`;
+}
+function stopMicIfRunning(){if(recognition&&isListening){try{recognition.stop();}catch(e){}}isListening=false;}
+window.toggleMic=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return showToast("Голосовой ввод недоступен. Открой в Safari/Chrome или используй диктовку клавиатуры.");
+  if(isListening){stopMicIfRunning();updateSpeakMetrics();render();return;}
+  window.speechSynthesis?.cancel();
+  recognition=new SR();recognition.lang="en-US";recognition.continuous=true;recognition.interimResults=true;
+  const base=speakTranscriptText?speakTranscriptText.trim()+" ":"";
+  speakStartTs=Date.now()-speakElapsedSec*1000;
+  recognition.onstart=()=>{isListening=true;render();};
+  recognition.onresult=e=>{let inter="",fin="";for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+" ";else inter+=t;}speakTranscriptText=(base+fin+inter).trim();const a=document.getElementById("speakTranscript");if(a)a.value=speakTranscriptText;if(speakStartTs)speakElapsedSec=Math.max(1,Math.round((Date.now()-speakStartTs)/1000));updateSpeakMetrics();};
+  recognition.onerror=err=>{isListening=false;showToast(err.error==="not-allowed"?"Разреши доступ к микрофону":"Ошибка микрофона: "+err.error);render();};
+  recognition.onend=()=>{isListening=false;const b=document.getElementById("micToggleBtn"),s=document.getElementById("micStatus");if(b){b.className="btn btn-primary";b.textContent="🎙️ Начать говорить (EN)";}if(s)s.textContent="Готов";};
+  try{recognition.start();}catch(e){showToast("Не удалось запустить микрофон");}
+};
+function updateSpeakMetrics(){const w=speakTranscriptText.trim()?speakTranscriptText.trim().split(/\s+/).length:0,wpm=speakElapsedSec>=3?Math.round((w/speakElapsedSec)*60):0;if(document.getElementById("mWords"))document.getElementById("mWords").textContent=w;if(document.getElementById("mTime"))document.getElementById("mTime").textContent=speakElapsedSec+"с";if(document.getElementById("mWpm"))document.getElementById("mWpm").textContent=wpm;}
+window.onManualSpeakEdit=v=>{speakTranscriptText=v;updateSpeakMetrics();};
+window.clearSpeakTranscript=()=>{stopMicIfRunning();speakTranscriptText="";speakElapsedSec=0;speakStartTs=null;render();};
+window.speakBackTranscript=()=>{if(!speakTranscriptText.trim())return showToast("Сначала наговори ответ");speak(speakTranscriptText);};
+window.saveSpeakingAnswer=lvl=>{if(!speakTranscriptText.trim())return showToast("Ответ пуст");state.speakingSaved.unshift({lvl,part:state.speakingPart.toUpperCase(),text:speakTranscriptText.trim(),words:speakTranscriptText.trim().split(/\s+/).length});addXP(15);saveState();showToast("Сохранено (+15 XP)!");render();};
+window.copySpeakForAI=lvl=>{if(!speakTranscriptText.trim())return showToast("Сначала запиши ответ");const q=SPEAKING_DATA[lvl][state.speakingPart],w=speakTranscriptText.trim().split(/\s+/).length,wpm=speakElapsedSec>=3?Math.round((w/speakElapsedSec)*60):0;navigator.clipboard?.writeText(`Оцени ответ IELTS Speaking (${state.speakingPart.toUpperCase()}, уровень ${lvl}) по 4 критериям (Fluency, Lexical Resource, Grammar, Pronunciation). Поставь IELTS Band (0-9) и предложи улучшенный вариант:\n\nВопрос: ${q}\nТемп: ${w} слов (~${wpm} слов/мин)\nОтвет:\n${speakTranscriptText}`);showToast("Скопировано для ИИ!");};
+window.setSpeakPart=p=>{state.speakingPart=p;saveState();render();};
+window.startIeltsPrepAndSpeak=()=>{clearInterval(speakingTimer);speakingPhase="prep";speakingSeconds=60;showToast("1 минута на подготовку!");render();speakingTimer=setInterval(()=>{if(speakingSeconds>0){speakingSeconds--;const d=document.getElementById("sTimerDisplay");if(d)d.textContent=`${String(Math.floor(speakingSeconds/60)).padStart(2,"0")}:${String(speakingSeconds%60).padStart(2,"0")}`;}else if(speakingPhase==="prep"){beep();speakingPhase="speak";speakingSeconds=120;showToast("Время говорить! (2 минуты)");render();}else{beep();clearInterval(speakingTimer);speakingPhase="idle";showToast("2 минуты вышли!");render();}},1000);};
+window.startSpeakTimer=(sec,ph="speak")=>{clearInterval(speakingTimer);speakingPhase=ph;speakingSeconds=sec;render();speakingTimer=setInterval(()=>{if(speakingSeconds>0){speakingSeconds--;const d=document.getElementById("sTimerDisplay");if(d)d.textContent=`${String(Math.floor(speakingSeconds/60)).padStart(2,"0")}:${String(speakingSeconds%60).padStart(2,"0")}`;}else{beep();clearInterval(speakingTimer);speakingPhase="idle";showToast("Время вышло!");render();}},1000);};
+window.stopSpeakTimer=()=>{clearInterval(speakingTimer);speakingPhase="idle";speakingSeconds=120;render();};
+
+function renderReading(el){
+  readingAnswered=false;const lvl=getEffectiveLevel(),d=READING_DATA[lvl];
+  el.innerHTML=`<div class="card"><div class="card-header"><h2 class="card-title">Reading (${lvl})</h2><button class="btn btn-sm" data-say="${esc(d.text)}" onclick="speak(this.dataset.say)">🔊 Озвучить</button></div><div style="margin-bottom:10px;"><span class="badge b-${lvl}">${lvl}</span> <b style="margin-left:6px;">${esc(d.title)}</b></div><div style="background:var(--card-inner);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:15px;line-height:1.6;color:#e2e8f0;margin-bottom:14px;">${esc(d.text)}</div><div style="font-size:15px;font-weight:700;margin-bottom:10px;">${esc(d.q)}</div><div id="readingOpts">${d.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerReading(this,${i===d.a},${d.a})">${esc(o)}</button>`).join("")}</div><div id="readingFeedback" style="font-size:13px;margin-top:8px;"></div></div>`;
+}
+window.answerReading=(b,ok,ri)=>{if(readingAnswered)return;readingAnswered=true;const btns=document.querySelectorAll("#readingOpts .quiz-opt"),fb=document.getElementById("readingFeedback");if(ok){b.classList.add("correct");addXP(15);fb.innerHTML=`<span style="color:#34d399;font-weight:700;">✅ Верно! (+15 XP)</span>`;}else{b.classList.add("wrong");btns[ri].classList.add("correct");fb.innerHTML=`<span style="color:#f87171;font-weight:700;">❌ Неверно.</span>`;}};
+
+window.switchTab=t=>{stopMicIfRunning();state.tab=t;grammarShowQuiz=false;grammarAnswered=false;saveState();render();};
+document.querySelectorAll(".lvl-btn").forEach(b=>b.addEventListener("click",()=>{state.level=b.dataset.lvl;state.srsIndex=0;state.srsFlipped=false;state.grammarIdx=0;grammarAnswered=false;currentPhrasalQuiz=null;saveState();render();}));
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+render();
 </script>
 </body>
 </html>
